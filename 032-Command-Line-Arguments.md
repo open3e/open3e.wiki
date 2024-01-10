@@ -76,7 +76,7 @@ Mit diesem Argument wird bewirkt, dass die in der Read List (`-r ...`) aufgefüh
 
 `-r 268,269 -t 10`
 
-Die Ausgabe erfolgt gewöhnlich in dem Konsolenfenster, wenn die MQTT Option gesetzt ist, werden die Daten zum MQTT Empfänger gesendet. 
+Die Ausgabe erfolgt gewöhnlich in dem Konsolenfenster. Wenn die MQTT Option gesetzt ist, werden die Daten zum MQTT Empfänger gesendet. 
 
 ## Lesen aller Datenpunkte
 ### -a |--scanall
