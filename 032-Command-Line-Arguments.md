@@ -71,8 +71,16 @@ Die komplexen Adressierungen können auch kombiniert werden:
 ## zyklisches Lesen per Kommandozeile
 ### -t | --timestep
 
+Mit diesem Argument wird bewirkt, dass die in der Read List (`-r ...`) aufgeführten Datenpunkte zyklisch gelesen und ausgegeben werden. Die Zykluszeit wird in Sekunden angegeben: 
+
+-r 268,269 -t 10
+
+Die Ausgabe erfolgt gewöhnlich in dem Konsolenfenster, wenn die MQTT Option gesetzt ist, werden die Daten zum MQTT Empfänger gesendet. 
+
 ## Lesen aller Datenpunkte
 ### -a |--scanall
+
+Das Setzen dieser Option bewirkt, dass alle Datenpunkte ausgelesen und ausgegeben werden. Hierbei wird anhand der zugrundeliegenden Datenpunktlisten vorgegangen. Diese sind entweder in der Konfigurationsdatei (gewöhnlich devices.json) benannt oder bei Verwendung der -dev Option wird die entsprechende Open3EdatapointsXyz.py benutzt, wobei 'Xyz' der Angabe hinter dem -dev entspricht.  
 
 ## Raw Modus, Ausgabeformate, Verbose Information
 ### -raw | --raw
@@ -83,7 +91,7 @@ Die komplexen Adressierungen können auch kombiniert werden:
 
 ## MQTT Verbindung und Darstellung
 ### -m | --mqtt
-Die Angebe dieses Arguments bewirkt, dass die ausgelesenen Daten an einen MQTT Broker gesendet werden, so dass sie von dort aus bsw. in eine Hausautomatisierung weiterverteilt werden. Es wird durch Doppelpunkte getrennt die IP Adresse des Brokers, der Port für MQTT und der MQTT Topic angegeben. Der Topic ist frei definierbar.
+Die Angabe dieses Arguments bewirkt, dass die ausgelesenen Daten an einen MQTT Broker gesendet werden, so dass sie von dort aus bsw. in eine Hausautomatisierung weiterverteilt werden. Es wird durch Doppelpunkte getrennt die IP Adresse des Brokers, der Port für MQTT und der MQTT Topic angegeben. Der Topic ist frei definierbar.
 
 `-m 192.168.0.1:1883:open3e`
 
