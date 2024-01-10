@@ -1,6 +1,7 @@
 # Kommandozeilen-Argumente von Open3Eclient.py
 ## Kommunikations-Schnittstelle
-Es muss genau eine Kommunikations-Schnittstelle angegeben werden, über die Open3E Daten überträgt
+Es wird genau eine Kommunikations-Schnittstelle angegeben, über die Open3E Daten überträgt. Wird keines der beiden Argumente angegeben wirkt das Default CAN Kommunikation an can0.
+  
 ### -c | --can
 Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, so wie er von ifconfig ausgegeben wird. Gewöhnlich ist das 'can0', so das Interface nicht vorher umbenannt wurde. Also z.B.
 
