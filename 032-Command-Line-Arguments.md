@@ -74,7 +74,7 @@ Die komplexen Adressierungen können auch kombiniert werden:
 
 Mit diesem Argument wird bewirkt, dass die in der Read List (`-r ...`) aufgeführten Datenpunkte zyklisch gelesen und ausgegeben werden. Die Zykluszeit wird in Sekunden angegeben: 
 
--r 268,269 -t 10
+`-r 268,269 -t 10`
 
 Die Ausgabe erfolgt gewöhnlich in dem Konsolenfenster, wenn die MQTT Option gesetzt ist, werden die Daten zum MQTT Empfänger gesendet. 
 
