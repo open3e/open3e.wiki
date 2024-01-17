@@ -452,6 +452,328 @@ Mit Hilfe des MQTT Explorer können die Topics eingesehen und eingepflegt werden
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/42896b55-5814-4e5e-94ac-528677036ddc)
 
+## MQTT und Homeassistant Konfiguration für VX3
+
+Sensoren für die VX3 können über folgende Konfiguration entweder über einen mqtt pub (vom Raspi o.ä. über mosquitto-client z.B.) direkt an den mqtt gepusht werden oder über eigene Sensor Konfiguration eingespeist werden.
+
+Ein mögliches Endergebnis könnte wie folgt aussehen:
+
+**MQTT in Homeassistant:**
+
+![image](https://github.com/open3e/open3e/assets/137618380/cbf808d4-da5b-4e8d-bbe5-6fe3d99e2dfb)
+
+**Energie Dashboard in Homeassistant:**
+
+![image](https://github.com/open3e/open3e/assets/137618380/3b8b0250-8eec-458c-beb2-49c422330cd8)
+
+## Sensor YAML Konfiguration Beispiele
+
+Nachfolgend die Sensorkonfiguration für die wichtigsten Werte der VX3.
+
+**Batterieladung über den Tag:**
+```yaml
+unique_id: PVBatteryChargeTodayFromCAN
+name: Battery Charge Today from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/ElectricalEnergyStorageEnergyTransferStatistic/BatteryChargeToday
+device_class: energy
+unit_of_measurement: kWh
+value_template: '{{ value_json | float / 1000.0 }}'
+state_class: total_increasing
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Batterieentladung über den Tag:**
+```yaml
+unique_id: PVBatteryDischargeTodayFromCAN
+name: Battery Discharge Today from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/ElectricalEnergyStorageEnergyTransferStatistic/BatteryDischargeToday
+device_class: energy
+unit_of_measurement: kWh
+value_template: '{{ value_json | float / 1000.0 }}'
+state_class: total_increasing
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Aktuelle Batterieladung in %:**
+```yaml
+unique_id: PVBatteryChargeStateFromCAN
+name: Battery State of Charge from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/ElectricalEnergyStorageStateOfCharge
+device_class: battery
+unit_of_measurement: '%'
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Aktueller Batterieload (Laden/Entladen der Batterie):**
+```yaml
+unique_id: PVBatteryLoadFromCAN
+name: Current Battery Load from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/ElectricalEnergyStorageCurrentPower
+device_class: power
+unit_of_measurement: W
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Aktuelle Produktion von String1:**
+```yaml
+unique_id: PVProductionString1FromCAN
+name: PV Production on String1 from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/PhotovoltaicCurrentStringPower/String1
+device_class: power
+value_template: |-
+
+  {% if value_json | float < 65000.0 %}
+      {{ value_json | float }}
+  {% endif %}
+unit_of_measurement: W
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Aktuelle Produktion von String2:**
+```yaml
+unique_id: PVProductionString2FromCAN
+name: PV Production on String2 from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/PhotovoltaicCurrentStringPower/String2
+device_class: power
+value_template: |-
+
+  {% if value_json | float < 65000.0 %}
+      {{ value_json | float }}
+  {% endif %}
+unit_of_measurement: W
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Aktuelle Produktion von String3:**
+```yaml
+unique_id: PVProductionString3FromCAN
+name: PV Production on String3 from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/PhotovoltaicCurrentStringPower/String3
+device_class: power
+value_template: |-
+
+  {% if value_json | float < 65000.0 %}
+      {{ value_json | float }}
+  {% endif %}
+unit_of_measurement: W
+qos: 0
+retain: true
+platform: mqtt
+```
+
+**Gesamt PV Produktion pro Tag:**
+```yaml
+unique_id: PVProductionTodayFromCAN
+name: Photovoltaic Production Today from CAN
+device:
+  name: VitochargeVX3
+  identifiers:
+    - vitochargevx3
+state_topic: open3e/EnergyProductionPhotovoltaic/PhotovoltaicProductionToday
+device_class: energy
+unit_of_measurement: kWh
+value_template: '{{ value_json | float / 1000.0 }}'
+state_class: total_increasing
+qos: 0
+retain: true
+platform: mqtt
+```
+
+Darüber hinaus sollte ein Helpersensor erstellt werden, welcher die Produktion der drei Strings addiert. Nachfolgend ein Beispiel für diesen Helper:
+```yaml
+Beispiel folgt bald
+```
+
+## MQTT Discovery Konfiguration über Bash Script
+
+Alternativ kann auch die MQTT Discovery direkt über ein Script auf dem Raspi o.ä. durchgeführt werden. Anbei ein Beispiel für ein Bash Skript, welches die MQTT Discovery Konfiguration durchführt.
+
+```
+$host = 'Your FQDN or IP of the MQTT Server'
+$user = 'mqtt Username'
+$pass = 'mqtt user password'
+
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVBatteryChargeToday/config -m '{
+	"unique_id": "PVBatteryChargeTodayFromCAN",
+	"name": "Battery Charge Today from CAN",
+	"device": {
+		"name": "VitochargeVX3",
+		"identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/ElectricalEnergyStorageEnergyTransferStatistic/BatteryChargeToday",
+	"device_class": "energy",
+	"unit_of_measurement": "kWh",
+	"value_template": "{{ value_json | float / 1000.0 }}",
+	"state_class": "total_increasing",
+	"qos": 0,
+	"retain": true
+}' -u $user -P $password
+echo "Set MQTT Config for PVBatteryChargeToday"
+
+# MQTT Homeassistant Configuration for Battery Discharge Entity
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVBatteryDischargeToday/config -m '{
+	"unique_id": "PVBatteryDischargeTodayFromCAN",
+	"name": "Battery Discharge Today from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+	  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/ElectricalEnergyStorageEnergyTransferStatistic/BatteryDischargeToday",
+	"device_class": "energy",
+	"unit_of_measurement": "kWh",
+	"value_template": "{{ value_json | float / 1000.0 }}",
+	"state_class": "total_increasing",
+
+	"qos": 0,
+	"retain": true
+}' -u $user -P $password
+echo "Set MQTT Config for PVBatteryDischargeToday"
+	
+# MQTT Homeassistant Configuration for Battery Charge State Entity
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVBatteryChargeState/config -m '{
+	"unique_id": "PVBatteryChargeStateFromCAN",
+	"name": "Battery State of Charge from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+	  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/ElectricalEnergyStorageStateOfCharge",
+	"device_class": "battery",
+	"unit_of_measurement": "%",
+
+	"qos": 0,
+	"retain": true
+}' -u $user -P $password
+echo "Set MQTT Config for PVBatteryChargeState"
+	
+# MQTT Homeassistant Configuration for Battery Load Entity
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVBatteryLoad/config -m '{
+	"unique_id": "PVBatteryLoadFromCAN",
+	"name": "Current Battery Load from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+	  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/ElectricalEnergyStorageCurrentPower",
+	"device_class": "power",
+	"unit_of_measurement": "W",
+	"qos": 0,
+	"retain": true
+}' -u $user -P $password
+echo "Set MQTT Config for PVBatteryLoad"
+
+# MQTT Homeassistant Configuration for PV Current Power Production on String 1
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVProductionString1/config -m '{
+	"unique_id": "PVProductionString1FromCAN",
+	"name": "PV Production on String1 from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+	  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/PhotovoltaicCurrentStringPower/String1",
+	"device_class": "power",
+	"value_template": "\n{% if value_json | float < 65000.0 %}\n    {{ value_json | float }}\n{% endif %}",
+	"unit_of_measurement": "W",
+	"qos": 0,
+	"retain": true
+}' -u $user -P $password
+echo "Set MQTT Config for PVProductionString1"
+
+# MQTT Homeassistant Configuration for PV Current Power Production on String 2
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVProductionString2/config -m '{
+	 "unique_id": "PVProductionString2FromCAN",
+	"name": "PV Production on String2 from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+		  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/PhotovoltaicCurrentStringPower/String2",
+	"device_class": "power",
+		"value_template": "\n{% if value_json | float < 65000.0 %}\n    {{ value_json | float }}\n{% endif %}",
+	"unit_of_measurement": "W",
+	"qos": 0,
+	"retain": true
+
+}' -u $user -P $password
+echo "Set MQTT Config for PVProductionString2"
+
+# MQTT Homeassistant Configuration for PV Current Power Production on String 3
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVProductionString3/config -m '{
+		 "unique_id": "PVProductionString3FromCAN",
+	"name": "PV Production on String3 from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+		  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/PhotovoltaicCurrentStringPower/String3",
+	"device_class": "power",
+		"value_template": "\n{% if value_json | float < 65000.0 %}\n    {{ value_json | float }}\n{% endif %}",
+	"unit_of_measurement": "W",
+	"qos": 0,
+	"retain": true
+
+}' -u $user -P $password
+echo "Set MQTT Config for PVProductionString3"
+
+# MQTT Homeassistant Configuration for PV Production Today
+mosquitto_pub -h $host -t homeassistant/sensor/open3e/PVProductionToday/config -m '{
+	"unique_id": "PVProductionTodayFromCAN",
+	"name": "Photovoltaic Production Today from CAN",
+	"device": {
+	  "name": "VitochargeVX3",
+	  "identifiers": ["vitochargevx3"]
+	},
+	"state_topic": "open3e/EnergyProductionPhotovoltaic/PhotovoltaicProductionToday",
+	"device_class": "energy",
+	"unit_of_measurement": "kWh",
+	"value_template": "{{ value_json | float / 1000.0 }}",
+	"state_class": "total_increasing",
+
+	"qos": 0,
+	"retain": true
+}' -u $user -P $password
+echo "Set MQTT Config for PVProductionToday"
+```
 
 
 
