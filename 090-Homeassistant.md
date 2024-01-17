@@ -466,7 +466,7 @@ Ein mögliches Endergebnis könnte wie folgt aussehen:
 
 ![image](https://github.com/open3e/open3e/assets/137618380/3b8b0250-8eec-458c-beb2-49c422330cd8)
 
-## Sensor YAML Konfiguration Beispiele
+### Sensor YAML Konfiguration Beispiele
 
 Nachfolgend die Sensorkonfiguration für die wichtigsten Werte der VX3.
 
@@ -624,7 +624,7 @@ Darüber hinaus sollte ein Helpersensor erstellt werden, welcher die Produktion 
 Beispiel folgt bald
 ```
 
-## MQTT Discovery Konfiguration über Bash Script
+### MQTT Discovery Konfiguration über Bash Script
 
 Alternativ kann auch die MQTT Discovery direkt über ein Script auf dem Raspi o.ä. durchgeführt werden. Anbei ein Beispiel für ein Bash Skript, welches die MQTT Discovery Konfiguration durchführt.
 
