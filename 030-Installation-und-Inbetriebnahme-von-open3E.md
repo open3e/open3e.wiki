@@ -117,9 +117,10 @@ After=multi-user.target
 
 [Service]
 Type=simple
+ExecStartPre=/bin/sleep 30
 Restart=on-failure
-User=bege
-ExecStart=/bin/bash -c 'cd /home/bege/open3e/ && python Open3Eclient.py @args'
+User=your-user-name
+ExecStart=/bin/bash -c 'cd /home/your-user-name/open3e/ && python Open3Eclient.py @args'
 
 [Install]
 WantedBy=multi-user.target
