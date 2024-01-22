@@ -54,8 +54,6 @@ Hier noch eine Umfangreichere Konfig:
 ```
 --can
 can0
---dev
-vcal
 --read
 268,269,271,274,284,318,320,321,322,324,325,355,381,389,391,396,1043,1769,1771,1772,1775,1776,2333,2334,2346,2351,2487,2488,2496,2735,3016
 --timestep
@@ -71,6 +69,20 @@ open3e/cmnd
 --config
 devices.json
 
+```
+
+Die Angabe des Gerätes kann entweder dirket übergeben werden:
+
+```
+--dev
+vcal
+```
+
+oder über die *.json
+
+```
+--config
+devices.json
 ```
 
 ## MQTT mit Username/Password
