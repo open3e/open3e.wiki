@@ -131,10 +131,13 @@ Ein Viessmann One-Base (E3 Generation) System umfasst gewöhnlich mehrere ECUs. 
 Grundsätzlich ist es nicht notwendig, auch nur einen der folgenden Parameter anzugeben. In diesem Fall arbeitet Open3E mit dem kompletten Informationssatz aus Open3Edatapoints.py primär auf die Adresse der MCU (Main Control Unit - Führungsgerät) 0x680. In diesem Fall ist von einem `--scanall` abzusehen, weil im Zuge eins Solchen früher oder später versucht wird, einen Datenpunkt auszulesen, der bei der angesprochenen ECU nicht existiert. Gewöhnlich steigt Open3E dann mit der Fehlermeldung 'Conditions not correct - 22h' aus.
  
 ### -dev | --device
+`-dev vcal` oder auch `-dev _68a` bewirkt, dass die Open3EdatapointsVcal.py oder die (von depictSystem erstellte) Open3Edatapoints_68a.py als Datenpunktliste ([Overlay](https://github.com/open3e/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge)) benutzt wird.
 
 ### -tx | --ecuaddr
+`-tx 68c` bewirkt, dass die Default ECU Adresse statt der MCU Adresse 680h auf die Adresse 68Ch geändert wird. 
 
 ### -cnfg | --config
+`cnfg devices.json` bewirkt, dass die Informationen über die Struktur der Anlage der angegebenen Datei im json Format entnommen wird. Bei Angabe dieser Option wird die Option -dev ignoriert. 
 
 ### Die Konfigurationsdatei
 
