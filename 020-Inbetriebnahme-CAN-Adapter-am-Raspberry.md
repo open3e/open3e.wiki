@@ -6,7 +6,7 @@ Der USB2CAN Adapter von INNO Maker ist z.B. bei Amazon zu bekommen: https://www.
 
 Dieser wird auch gleich mit einem passenden DSUB-9 Adapter geliefert.
 
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/be23146a-29cc-4914-ace2-aa51e7a53f36)
+![grafik](https://github.com/open3e/open3e/assets/56207383/ebff36d5-7e8a-4119-af2a-5837987ce8c7)
 
 Eine Treiberinstallation ist i.d.R. nicht notwendig.
 
@@ -126,7 +126,7 @@ ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Int
 
 Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.
 
-![grafik](https://github.com/TheSmartGerman/open3e/assets/122479122/2be97792-2900-4832-a1c6-5b04a076b460)
+![grafig](https://github.com/open3e/open3e/assets/56207383/4dc1f542-c6b8-4a54-a371-ae508bf98502)
 
 ## Vitocharge VX3
 
