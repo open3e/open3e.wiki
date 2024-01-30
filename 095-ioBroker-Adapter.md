@@ -36,10 +36,17 @@ https://github.com/open3e/open3e/assets/144950531/82f86ca1-1fbc-4cf2-84cb-0980f7
 
 # Anleitung zur Installation
 
-* Zunächst muss in ioBroker der Admin-Modus aktiviert werden (Schritt 1 im Bild).
-* Dann klickt man auf das Installationssymbol (2), gibt die GitHub-Adresse ein (https://github.com/MyHomeMyData/ioBroker.e3oncan) und bestätigt den Dialog.
-* Ist die 'Installation durchgelaufen, erzeugt man eine Instanz wie gewohnt.
-* Eine Schritt-für-Schritt-Anleitung für die Konfiguration gibt's im [README ](https://github.com/MyHomeMyData/ioBroker.e3oncan) des Adapters.
+* Der Adapter kann über das Beta-Repository von ioBroker installiert und aktualisiert werden. Normalerweise ist das Stable-Repository ausgewählt, dann muss einmalig auf das Beta-Repo umgestellt werden:
+   * Dazu klickt man auf den Schraubenschlüssel für die Basiseinstellungen (1)
+   * In den Einstellungen den Tab "Repositories" auswählen (2) und das Häkchen auf "beta" ändern (3). Nach dem Klick auf "Speichern und Schließen" sollte der Adapter auftauchen (5). Sollte das nicht passieren, mit (4) aktualisieren.
+
 * **Bitte bei der ersten Konfiguration ggf. open3e stoppen**, falls das läuft. Sonst könnte es bei den Scans Konflikte auf dem Bus geben.
 
-![e3oncan_installation](https://github.com/open3e/open3e/assets/144950531/9b58d571-e920-4c3c-ade7-3cef78c9377d)
+
+![Ashampoo_Snap_2024 01 30_18h16m9s_001_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/30200a0f-ee9b-49ad-bd27-98e5d0f1d693)
+
+
+![Ashampoo_Snap_2024 01 30_18h17m22s_002_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/1d4cc6bd-305f-45f0-a108-17cc6c035636)
+
+
+![Ashampoo_Snap_2024 01 30_18h18m53s_003_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/4f5a4544-2501-4848-898a-daf145255625)
