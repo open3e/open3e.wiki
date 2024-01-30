@@ -14,7 +14,7 @@ Features
 * Für jeden Datenpunkt stehen die Formate json, raw und tree parallel zur Verfügung.
 * Individuelle Definition und Konfiguration zur einmaligen oder regelmäßigen Abfrage von Datenpunktlisten.
 
-Die Installation muss im Moment noch per GitHub-Adresse oder als npm package gemacht werden. Demnächst wird der Adapter auch über das Beta-Respository von ioBroker verfügbar sein.
+Installation und Aktualisierung erfolgt über das Beta-Respository von ioBroker, Anleitung s.u.
 
 Den Adapter incl. README findet man [hier](https://github.com/MyHomeMyData/ioBroker.e3oncan).
 
