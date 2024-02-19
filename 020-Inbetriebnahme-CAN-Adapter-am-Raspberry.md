@@ -179,7 +179,9 @@ Es ist gewöhnlich wichtiger und effektiver, die Adern CAN_HI und CAN_LO miteina
 
 Sollten 'Verständigungsprobleme' in der CAN Kommunikation auftreten, erhält man mit folgendem Kommando weitreichende Informationen, die bei der Fehlersuche durchaus nützlich sein können:
 
-`ip -details -statistics link show can0` 
+```
+ip -details -statistics link show can0
+``` 
 
 # CAN-Bus Leitung Spezifikation
 Auszug aus der Viessmann Planungsanleitung (6175107 DE 3/2023)
