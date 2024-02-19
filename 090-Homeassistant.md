@@ -628,6 +628,11 @@ Beispiel folgt bald
 
 Alternativ kann auch die MQTT Discovery direkt über ein Script auf dem Raspi o.ä. durchgeführt werden. Anbei ein Beispiel für ein Bash Skript, welches die MQTT Discovery Konfiguration durchführt.
 
+Dafür die Mosquitto-clients installieren.
+```
+sudo apt-get install mosquitto-clients
+```
+
 ```
 $host = 'Your FQDN or IP of the MQTT Server'
 $user = 'mqtt Username'
