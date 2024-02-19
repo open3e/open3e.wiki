@@ -29,7 +29,9 @@ Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` könne
 
 Mit ‘ifconfig -a’ kann geprüft werden ob Geräte ‘can0’ im System vorhanden ist
 
- `ifconfig -a`
+```
+ifconfig -a
+```
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/85b71286-ae36-4687-ae1b-b86ee69199ca)
 
@@ -37,7 +39,9 @@ Ist der CAN-Adapter nicht im System vorhanden, kann mit _dmesg_ geprüft werden,
 
 Man kann die Ausgabe auch auf _CAN_ Filtern:
 
-`dmesg | grep CAN`
+```
+dmesg | grep CAN
+```
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/a86a92b4-4300-493b-9ace-872db29cbeae)
 
@@ -53,7 +57,9 @@ sudo ifconfig can0 up
 ## Tool zum CAN Testen installieren
 Die Installation eines Tools, in diesem Fall _can-utils_ ist nicht zwingend notwendig. Kann aber bei der Fehlersuche helfen.
 
-`sudo apt-get install can-utils`
+```
+sudo apt-get install can-utils
+```
 
 Hiermit ist _candump_ verfügbar
 
@@ -70,7 +76,9 @@ can0 690 [8] 21 01 4E 02 1B 01 00 55
 
 ## CAN Status abfragen
 
-`ip -details link show can0`
+```
+ip -details link show can0
+```
 
 # CAN Interface automatisch starten
 Damit das CAN-Interface nach jedem Neustart auch wieder verfügbar ist, muss dieses jeweils initialisiert werden. Persönlich gefällt mir die Varianten mit _systemd-networkd_ am besten.
@@ -80,9 +88,13 @@ Hier die gesamte Anleitung: https://www.pragmaticlinux.com/2021/07/automatically
 Hier die Kurzfassung:
 systemd-networkd service aktivieren:
 
-`sudo systemctl start systemd-networkd`
+```
+sudo systemctl start systemd-networkd
+```
 
-`sudo systemctl enable systemd-networkd`
+```
+sudo systemctl enable systemd-networkd
+```
 
 Damit sollte der _systemd-networkd_ Service beim booten starten
 
@@ -90,7 +102,9 @@ Nun den das _SocketCAN_ Netzwerkinterface konfigurieren:
 
 Mit _nano_ die 80-can.network Datei öffenen:
 
-`sudo nano /etc/systemd/network/80-can.network`
+```
+sudo nano /etc/systemd/network/80-can.network
+```
 
 Folgendes eintragen (für CAN0 und 250K):
 
@@ -107,15 +121,21 @@ Datei speichern und beenden
 
 Nun den Dienst neu starten um die Anpassungen zu übernehmen:
 
-`sudo systemctl restart systemd-networkd`
+```
+sudo systemctl restart systemd-networkd
+```
 
 Püfen ob die CAN-Einstellungen passen, die Bitrate sollte nun auf 250000 stehen
 
-`ip -details link show can0`
+```
+ip -details link show can0
+```
 
 Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
 
-`sudo systemctl status systemd-networkd`
+```
+sudo systemctl status systemd-networkd
+```
 
 
 
