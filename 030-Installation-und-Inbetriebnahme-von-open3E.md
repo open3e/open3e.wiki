@@ -33,7 +33,9 @@ Das Tool _Open3E_depictSytem.py_ scannt das System ab und erstellt die Konfigura
 
 Der Ablauf von
 
-`$ python3 Open3E_depictSystem.py`
+```
+python3 Open3E_depictSystem.py
+```
 
 ist sehr zeitaufwendig, dies kann einige Minuten in Anspruch nehmen.
 
@@ -45,8 +47,9 @@ ihr könnt jetzt die Kommandozeilenargumente in eine Datei schreiben und die ein
 
 Sollte in vielen Fällen passen, ansonsten einfach entsprechend bearbeiten. Der Aufruf von open3e erfolgt dann einfach mit
 
-![HerrP_1-1700582839508](https://github.com/TheSmartGerman/open3e/assets/9676982/54619d4a-1995-4632-9f29-6b7c11a29a72)
-
+```
+python3 Open3Eclient.py @args
+```
 ihr könnt auch noch Argumente wie -r 256 und so dahinter schreiben und natürlich auch im args File ergänzen.
 
 Hier noch eine Umfangreichere Konfig:
@@ -71,7 +74,7 @@ devices.json
 
 ```
 
-Die Angabe des Gerätes kann entweder dirket übergeben werden:
+Die Angabe des Gerätes kann entweder direkt übergeben werden:
 
 ```
 --dev
@@ -104,7 +107,9 @@ Hier verwendet _systemd_ letztlich hat [diese Anleitung](https://www.codementor.
 
 Erst einmal einen Service anlegen, hier passend open3e benannt:
 
-`sudo nano /lib/systemd/system/open3e.service`
+```
+sudo nano /lib/systemd/system/open3e.service
+```
 
 Script anlegen, Achtung auf User anpassen
 
@@ -127,7 +132,9 @@ WantedBy=multi-user.target
 ```
 Laut Anleitung die Berechtigung anpssen:
 
-`sudo chmod 644 /lib/systemd/system/open3e.service`
+```
+sudo chmod 644 /lib/systemd/system/open3e.service
+```
 
 Nun einen Reload durchführen und den Service aktivieren:
 
@@ -138,7 +145,9 @@ sudo systemctl enable open3e.service
 
 Nun kann der Status abgefragt werden:
 
-`systemctl status open3e.service`
+```
+systemctl status open3e.service
+```
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/7c56cfd9-6502-4c5e-8ddc-33bed0f301a5)
 
