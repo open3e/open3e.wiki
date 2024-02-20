@@ -8,7 +8,7 @@ Folgende Programmzeile ist in der "config/configuration.yaml" zu hinterlegen:
 
 ```yaml
 mqtt:
-  -sensor: !include_dir_merge_list mqtts/
+  - sensor: !include_dir_merge_list mqtts/
 ```
 
 Die einzelnen MQTT-Konfigurationen werden dann in einem Unterverzeichnis namens "mqtts" hinterlegt. Dieses muss händisch erstellt werden.
