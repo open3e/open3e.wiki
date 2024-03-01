@@ -84,11 +84,30 @@ Die Ausgabe erfolgt gewöhnlich in dem Konsolenfenster. Wenn die MQTT Option ges
 Das Setzen dieser Option bewirkt, dass alle Datenpunkte ausgelesen und ausgegeben werden. Hierbei wird anhand der zugrundeliegenden Datenpunktlisten vorgegangen. Diese sind entweder in der Konfigurationsdatei (gewöhnlich devices.json) benannt oder bei Verwendung der -dev Option wird die entsprechende Open3EdatapointsXyz.py benutzt, wobei 'Xyz' der Angabe hinter dem -dev entspricht.  
 
 ## Raw Modus, Ausgabeformate, Verbose Information
+
+Normalerweise, ohne einen der Optionen _-raw_ oder _-j_, wird für jeden Sensor im DID ein Blatt im MQTT-Baum erzeugt. z.B.
+```
+open3e/688_376_MassFlowSensor/Actual = 16.0
+open3e/688_376_MassFlowSensor/Minimum = 0.0
+open3e/688_376_MassFlowSensor/Maximum = 153.1
+open3e/688_376_MassFlowSensor/Average = 13.7
+open3e/688_376_MassFlowSensor/Error = 0
+```
 ### -raw | --raw
 
+Erzeugt nur ein Blatt mit dem hexadezimalen Inhalt des gesamten DIDs. z.B.
+```
+open3e/688_376_MassFlowSensor = 00000000fb05040000
+```
 ### -j | --json
 
+Erzeugt nur ein Blatt mit dem JSON-formatierten Inhalt des gesamten DIDs z.B.
+```
+open3e/688_376_MassFlowSensor =  {"Actual": 16.5, "Minimum": 0, "Maximum": 153.1, "Average": 15.4, "Error": 0}
+```
 ### -v | --verbose
+
+Erweitert die Ausgabe auf dem Terminal, verändert aber nicht den an den MQTT-Broker gesendeten Inhalt. 
 
 ## MQTT Verbindung und Darstellung
 ### -m | --mqtt
