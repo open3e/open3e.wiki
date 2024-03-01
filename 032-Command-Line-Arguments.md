@@ -93,6 +93,11 @@ open3e/688_376_MassFlowSensor/Maximum = 153.1
 open3e/688_376_MassFlowSensor/Average = 13.7
 open3e/688_376_MassFlowSensor/Error = 0
 ```
+Wenn das DID nur einen Sensor hat, also nicht komplex oder ein Liste ist, wird auch nur ein Blatt erzeugt. z.B.
+```
+open3e/680_627_CentralHeatingOneCircuitName = Heizkreis 1
+```
+
 ### -raw | --raw
 
 Erzeugt nur ein Blatt mit dem hexadezimalen Inhalt des gesamten DIDs. z.B.
@@ -101,10 +106,11 @@ open3e/688_376_MassFlowSensor = 00000000fb05040000
 ```
 ### -j | --json
 
-Erzeugt nur ein Blatt mit dem JSON-formatierten Inhalt des gesamten DIDs z.B.
+Erzeugt nur ein Blatt mit dem JSON-formatierten Inhalt des gesamten DIDs. z.B.
 ```
 open3e/688_376_MassFlowSensor =  {"Actual": 16.5, "Minimum": 0, "Maximum": 153.1, "Average": 15.4, "Error": 0}
 ```
+
 ### -v | --verbose
 
 Erweitert die Ausgabe auf dem Terminal, verändert aber nicht den an den MQTT-Broker gesendeten Inhalt. 
