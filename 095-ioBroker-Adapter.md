@@ -18,6 +18,11 @@ Installation und Aktualisierung erfolgt über das Beta-Respository von ioBroker,
 
 Den Adapter incl. README findet man [hier](https://github.com/MyHomeMyData/ioBroker.e3oncan).
 
+## 13.03.2024: Neue Version V0.7.0 verfügbar
+* Zusätzliche Datenpunkte werden dekodiert, z.B. "1342 GasConsumptionCentralHeatingMonthMatrix"
+* Numerische Werte werden nun im Objektbaum "tree" mit Datentyp Zahl statt Zeichenkette gespeichert. Das erleichtert die Nutzung in Skripten, Visualisierungen usw.
+* Bitte beachten: Der erste Adapterstart nach dem Update kann mehr als 30 Sekunden dauern
+
 ## Ein paar Screenshots:
 
 ## Geräteliste
