@@ -6,4 +6,12 @@ Systemkonfiguration und Diagnose für Wärmepumpen mit Viessmann One Base
 
 [Serviceanleitung](https://static.viessmann.com/resources/technical_documents/DE/de/VSA/6179923VSA00001_1.pdf?#pagemode=bookmarks&zoom=page-fit&view=Fit)
 
-[Serviceanleitung VX3](https://static.viessmann.com/resources/product_media/6171301VSA00002_1.PDF?#pagemode=bookmarks&zoom=page-fit&view=Fit)
+
+***
+## VX3
+Vitocharge VX3
+Typ 6.0A und 8.0A
+Wechselrichter und Stromspeichersystem für Netzparallelbetrieb und
+Ersatzstrombetrieb
+
+[Serviceanleitung](https://static.viessmann.com/resources/product_media/6171301VSA00002_1.PDF?#pagemode=bookmarks&zoom=page-fit&view=Fit)
