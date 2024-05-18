@@ -14,7 +14,7 @@ Wenn in einer Open3Edatapoints_Xyz.py bei einem Datenpunkt `: None` steht heisst
 
 und so ist es dann auch bei deinem gescannten Device.
 
-Dass der Datenpunkt trotzdem in der Open3Edatapoints_680.py aufgeführt ist, hat den Zweck, anzuzeigen, dass der Datenpunkt bei ECU 0x680 existiert. In der Open3Edatapoints.py stehen ja auch noch ganz viele Datenpunkte, die auf der 0x680 nicht existieren. Das ist wichtig für ein --scanall.
+Dass der Datenpunkt trotzdem in der Open3Edatapoints_680.py aufgeführt ist, hat den Zweck, anzuzeigen, dass der Datenpunkt bei ECU 0x680 existiert. In der Open3Edatapoints.py stehen ja auch noch ganz viele Datenpunkte, die auf der 0x680 nicht existieren. Das ist wichtig für ein `--scanall`.
 
 Jörg hat die treffende Bezeichnung '**Overlay**' für die datapoints_Xyz kreiert:
 
