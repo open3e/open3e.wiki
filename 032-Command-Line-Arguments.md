@@ -1,6 +1,6 @@
 # Kommandozeilen-Argumente von Open3Eclient.py
 ## Kommunikations-Schnittstelle
-Es wird genau eine Kommunikations-Schnittstelle angegeben, über die Open3E Daten überträgt. Wird keines der beiden Argumente angegeben wirkt das Default CAN Kommunikation an can0.
+Es wird genau eine Kommunikations-Schnittstelle angegeben, über die Open3E Daten überträgt. Wird keines der beiden Argumente angegeben, so wirkt das Default CAN Kommunikation an can0.
   
 ### -c | --can
 Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, so wie er von ifconfig ausgegeben wird. Gewöhnlich ist das 'can0', so das Interface nicht vorher umbenannt wurde. Also z.B.
@@ -22,11 +22,11 @@ Mit diesem Argument zeigt man Open3E an, dass Datenpunkte ausgelesen werden soll
 
 `-r 256`
 
-Es können mehrere zu lesende Datenpunkte mit Komma getrennt benannt werden. Möchte man ein paar DTC Listen auslesen, lautet die Angabe bsw.
+Es können mehrere zu lesende Datenpunkte mit Komma getrennt benannt werden. Möchte man ein paar DIDs auslesen, lautet die Angabe bsw.
 
 `-r 257,258,259,260`
 
-Soll von einem anderen als dem Führungsgerät (bzw. von einer von der Default ECU Adresse abweichenden Adresse) gelesen werden, so muss diese Adresse per Punkt getrennt vorangestellt werden, bsw. 
+Soll von einem anderen als dem Führungsgerät (also von einer von der Default ECU Adresse abweichenden Adresse) gelesen werden, so muss diese Adresse per Punkt getrennt vorangestellt werden, bsw. 
 
 `-r 0x68C.256` oder gleichbedeutend `-r 1676.256`
 
@@ -36,7 +36,7 @@ Mit diesem Argument wird Open3e angewiesen, einen Wert auf einen Datenpunkt zu s
 `-raw -w 396=D601`
 
 Der DID 396 ist ein 16bit Integer Wert in 1/10degC (scale=10): 47,0degC -> 470 -> 0x01D6 
-Das ganze ist dann auch noch lsb..msb, also muss der Wert D601 geschrieben werden.
+Das Ganze ist dann auch noch lsb..msb, also muss der Wert D601 geschrieben werden.
 
 Noch komplizierter wird es bei komplexen Datenpunkten, also bei DIDs, die mehr als nur einen Wert beinhalten. Hier muss zunächst der Wert ausgelesen werden, dann die zu ändernden Bytes angepasst und der geänderte Wert dann komplett geschrieben werden.
 
@@ -52,7 +52,9 @@ Soll auf eine andere als die Default-ECU Adresse geschrieben werden, so muss die
 
 `-raw -w 0x6A1.927=02`
 
-Es kann immer nur ein Datenpunkt pro Aufruf geschrieben werden. Schreiben kann nicht zusammen mit einer anderen Funktion (Lesen, MQTT Listen) verwendet werden. 
+Es kann immer nur ein Datenpunkt pro Aufruf geschrieben werden. Schreiben kann nicht zusammen mit einer anderen Funktion (Lesen, MQTT Listen) verwendet werden.
+
+Bei vielen Datentypen ist inzwischen auch das Schreiben von 'Klarwerten' implementiert. Gegebenfalls man in die codecs.py schauen.
 
 ### komplexe Adressierung
 
@@ -144,11 +146,11 @@ ergibt die Ausgabe
 
 ## MQTT Listener Modus
 ### -l | --listen
-Diese Information bewirkt, dass open3e auf Kommandos lauscht, die ihm per MQTT Broker zukommengelassen werden. Damit kann man aus der MQTT App / Hausautomatisierung heraus die Viessmann Geräte auslesen und auch steuern (genauer gesagt Werte von Datenpunkten lesen und schreiben). hinter dem --listen Argiment wird der dafür abonierte Topic angegeben. Der Topic ist frei definierbar.
+Diese Information bewirkt, dass open3e auf Kommandos lauscht, die ihm per MQTT Broker zukommengelassen werden. Damit kann man aus der MQTT App / Hausautomatisierung heraus die Viessmann Geräte auslesen und auch steuern (genauer gesagt Werte von Datenpunkten lesen und schreiben). Hinter dem --listen Argument wird der dafür abonierte Topic angegeben. Der Topic ist frei definierbar.
 
 `-l open3e/cmnd`
 
-[Beispiele](https://github.com/open3e/open3e/tree/develop#listener-mode) für entsprechende MQTT json Strings finden sich im Readme von open3e.
+[Beispiele](https://github.com/open3e/open3e/tree/develop#listener-mode) für entsprechende MQTT json Strings (Kommandos) finden sich im Readme von open3e.
 
 ## ECU (Electronic Control Unit - Steuergerät)
 Ein Viessmann One-Base (E3 Generation) System umfasst gewöhnlich mehrere ECUs. Die folgenden Parameter dienen dazu, Open3E Informationen zu dem System an die Hand zu geben. 
@@ -162,9 +164,52 @@ Grundsätzlich ist es nicht notwendig, auch nur einen der folgenden Parameter an
 `-tx 68c` bewirkt, dass die Default ECU Adresse statt der MCU Adresse 680h auf die Adresse 68Ch geändert wird. 
 
 ### -cnfg | --config
-`cnfg devices.json` bewirkt, dass die Informationen über die Struktur der Anlage der angegebenen Datei im json Format entnommen wird. Bei Angabe dieser Option wird die Option -dev ignoriert. 
+`cnfg devices.json` bewirkt, dass die Informationen über die Struktur der Anlage der angegebenen Datei im json Format entnommen wird. `cnfg dev` ist Kurzform von `cnfg devices.json`, jede andere Datei muss explizit benannt werden und im entsprechenden json Format vorliegen. Bei Angabe der Option cnfg wird die Option -dev ignoriert. 
 
 ### Die Konfigurationsdatei
+Die Datei sieht bsw. so aus:
+```
+{
+  "0x680": {
+    "tx": "0x680",
+    "dpList": "Open3Edatapoints_680.py",
+    "prop": "HPMUMASTER"
+  },
+  "0x684": {
+    "tx": "0x684",
+    "dpList": "Open3Edatapoints_684.py",
+    "prop": "HMI"
+  },
+  "0x68c": {
+    "tx": "0x68c",
+    "dpList": "Open3Edatapoints_68c.py",
+    "prop": "VCMU"
+  },
+  "0x6c3": {
+    "tx": "0x6c3",
+    "dpList": "Open3Edatapoints_6c3.py",
+    "prop": "BACKENDGATEWAY"
+  },
+  "0x6c5": {
+    "tx": "0x6c5",
+    "dpList": "Open3Edatapoints_6c5.py",
+    "prop": "BACKENDGATEWAY"
+  },
+  "0x6cf": {
+    "tx": "0x6cf",
+    "dpList": "Open3Edatapoints_6cf.py",
+    "prop": "EHCU"
+  }
+}
+```
+* mit "tx" wird die ECU Adresse angegeben
+* mit "dpList" wird das zugehörige Datapoint-Overlay angegeben
+* bei "prop" steht die mit der Bus Identification ausgelesene Property der ECU
+
+Der 'Main Topic' (`"0x680": { ...`) ist per Default die Adresse der ECU. Er kann auch umbenannt werden bsw. in `"VitoCal": { ...`. Dann taucht bei MQTT unter `{device}` 'VitoCal' auf, und bei komplexer Adressierung kann man dann auch `-r VitoCal.256` benutzen.
+
+Den Namen der dpList kann man auch sprechend gestalten, das muss dann aber in der json Datei wie mit der Overlay Liste gleichermassen geschehen.
+
 
 ## Kommandozeilen-Parameter in Datei 
 ### @argsfile
