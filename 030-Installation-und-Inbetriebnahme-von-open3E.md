@@ -178,6 +178,10 @@ systemctl status application.service
 
 Sollte sowohl der CAN und open3e eingerichtet worden sein, kann testweise ein Neustart erfolgen. Wenn alles erfolgreich war, sollte das CAN-Interface aktiv sein und open3e "aktive (running)"
 
+## systemd und Virtual Environment
+
+siehe hierzu auch den Beitrag [Virtual Environment](https://github.com/open3e/open3e/issues/98) von @fabian727 
+
 ## Fehlerbehebung
 
 
