@@ -1,6 +1,8 @@
 # Adapter für ioBroker führt "collect" und UDSonCAN zusammen
 
-Ein Adapter für ioBroker ist als **Testversion** verfügbar. Er kann open3e ersetzen, eine Installation von open3e ist also **keine Voraussetzung** zur Nutzung des Adapters.
+Für ioBroker steht der Adapter **e3oncan** zur Verfügung. Er kann open3e ersetzen, eine Installation von open3e ist also **keine Voraussetzung** zur Nutzung des Adapters.
+
+![image](https://github.com/user-attachments/assets/19605789-984d-4532-8542-ce84f78e985a)
 
 Features
 * Lauschen auf dem internen und externen Bus (incl. Energy Meter E380).
@@ -14,9 +16,14 @@ Features
 * Für jeden Datenpunkt stehen die Formate json, raw und tree parallel zur Verfügung.
 * Individuelle Definition und Konfiguration zur einmaligen oder regelmäßigen Abfrage von Datenpunktlisten.
 
-Installation und Aktualisierung erfolgt über das Beta-Respository von ioBroker, Anleitung s.u.
+Installation und Aktualisierung erfolgt über das übliche Installationsverfahren von ioBroker - im Adapter-Tab nach "e3oncan" suchen. **Bitte während der Konfiguration open3e stoppen**, falls das läuft.
 
-Den Adapter incl. README findet man [hier](https://github.com/MyHomeMyData/ioBroker.e3oncan).
+Den Adapter incl. README findet man auch [hier](https://github.com/MyHomeMyData/ioBroker.e3oncan).
+
+## 11.08.2024: Adapter ist im Stable-Repository verfügbar.
+* Aktuelle Version ist 0.9.1 mit Datenpunktlisten vom 5. Mai 2024.
+* Im Beta-Repository sind jeweils die neuesten Datenpunktlisten verfügbar. Derzeit Version 0.9.2 mit Datenpunktlisten vom 08. August 2024.
+* Hinweis: Wurde an einem der Viessmann-Geräte ein SW-Update durchgeführt, ist ein erneuter Scan der Datenpunkte (im Tab "Liste der Datenpunkte") sinnvoll. Möglichst vorher den Adapter auf die neueste Version aktualisieren.
 
 ## 13.03.2024: Neue Version V0.7.0 verfügbar
 * Zusätzliche Datenpunkte werden dekodiert, z.B. "1342 GasConsumptionCentralHeatingMonthMatrix"
@@ -39,14 +46,11 @@ Hier wird im Adapter der json Datenpunkt 727 der Vitocal (DomesticHotWaterCircul
 
 https://github.com/open3e/open3e/assets/144950531/82f86ca1-1fbc-4cf2-84cb-0980f73e8509
 
-# Anleitung zur Installation
+# Anleitung zur Installation aus dem Beta-Repository
 
-* Der Adapter kann über das Beta-Repository von ioBroker installiert und aktualisiert werden. Normalerweise ist das Stable-Repository ausgewählt, dann muss einmalig auf das Beta-Repo umgestellt werden:
+* Die neueste Version des Adapters kann über das Beta-Repository von ioBroker installiert werden. Normalerweise ist das Stable-Repository ausgewählt, dann muss einmalig auf das Beta-Repo umgestellt werden:
    * Dazu klickt man auf den Schraubenschlüssel für die Basiseinstellungen (1)
    * In den Einstellungen den Tab "Repositories" auswählen (2) und das Häkchen auf "beta" ändern (3). Nach dem Klick auf "Speichern und Schließen" sollte der Adapter auftauchen (5). Sollte das nicht passieren, mit (4) aktualisieren.
-
-* **Bitte bei der ersten Konfiguration ggf. open3e stoppen**, falls das läuft. Sonst könnte es bei den Scans Konflikte auf dem Bus geben.
-
 
 ![Ashampoo_Snap_2024 01 30_18h16m9s_001_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/30200a0f-ee9b-49ad-bd27-98e5d0f1d693)
 
