@@ -22,7 +22,7 @@ Den Adapter incl. README findet man auch [hier](https://github.com/MyHomeMyData/
 
 ## 11.08.2024: Adapter ist im Stable-Repository verfügbar.
 * Aktuelle Version ist 0.9.1 mit Datenpunktlisten vom 5. Mai 2024.
-* Im Beta-Repository sind jeweils die neuesten Datenpunktlisten verfügbar. Derzeit Version 0.9.2 mit Datenpunktlisten vom 08. August 2024.
+* Im Beta-Repository sind jeweils die neuesten Datenpunktlisten verfügbar. Derzeit Version 0.9.4 mit Datenpunktlisten vom 08. August 2024.
 * Hinweis: Wurde an einem der Viessmann-Geräte ein SW-Update durchgeführt, ist ein erneuter Scan der Datenpunkte (im Tab "Liste der Datenpunkte") sinnvoll. Möglichst vorher den Adapter auf die neueste Version aktualisieren.
 
 ## 13.03.2024: Neue Version V0.7.0 verfügbar
