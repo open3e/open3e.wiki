@@ -144,6 +144,11 @@ Es können natürlich auch Angaben ausgelassen werden, bsw.
 ergibt die Ausgabe
 - VitoCal_BusIdentification
 
+### -mcid | --mqttclientid
+Optional kann die MQTT Client-ID festgelegt werden, mit der sich Open3E beim MQTT-Broker anmeldet. Als Default verwendet Open3E die ID "Open3E_xxxxxx", wobei "xxxxxx" jeweils durch den aktuellen Linux Timestamp ersetzt wird. Dadurch ist es möglich, mehrere Open3E-Tasks parallel zu nutzen, denn jede Task meldet sich mit einer anderen Client-ID an.
+
+`-mcid Meine-Open3E-Client-ID`
+
 ## MQTT Listener Modus
 ### -l | --listen
 Diese Information bewirkt, dass open3e auf Kommandos lauscht, die ihm per MQTT Broker zukommengelassen werden. Damit kann man aus der MQTT App / Hausautomatisierung heraus die Viessmann Geräte auslesen und auch steuern (genauer gesagt Werte von Datenpunkten lesen und schreiben). Hinter dem --listen Argument wird der dafür abonierte Topic angegeben. Der Topic ist frei definierbar.
