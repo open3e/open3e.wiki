@@ -9,50 +9,82 @@ Empfehlung (persönlicher Geschmack):
   - Wifi Netzwerk / Password
   - Sprache / Zeitzone
   - Hostname
-  - SSH aktiviren
+  - SSH aktivieren
   - alternativen User (nicht Pi)
 
-Im prinzip kann, wenn alles aufgesetzt ist und der Pi nur noch von CAN auf MQTT umsetzt die SD Karte auf "nur lesen" gesetzt werden. 
+Im Prinzip kann, wenn alles aufgesetzt ist und der Pi nur noch von CAN auf MQTT umsetzt die SD Karte auf "nur lesen" gesetzt werden. 
 https://www.hamspirit.de/10871/raspberry-pi-mit-read-only-filesystem-optimieren-ideal-fuer-den-portablen-einsatz/
 
+# Open3E installieren
+Mit der folgenden Beschreibung wird Open3E auf einem Pi im Verzeichnis `/home/pi/open3e` in einer virtuellen Python-Umgebung installiert (verwendet wurde Python 3.12). Dabei wird angenommen, dass der User `pi` ist.
 
+### Python virtualenv installieren
+Dieser Schritt ist nur notwendig, wenn virtualenv auf dem System noch nicht installiert wurde.
+```
+sudo apt install python3-virtualenv
+```
 
+### Verzeichnis für Open3E Nutzerdaten erstellen und zum Arbeitsverzeichnis machen
+```
+mkdir ~/open3e && cd ~/open3e
+```
 
-# Open3E Installieren
-Anweisungen auf der Startseite folgen:
-- readme.md
+### Virtuelle Umgebung erstellen und aktivieren
+```
+python -m venv .venv && source .venv/bin/activate
+```
+### Open3E installieren (siehe auch [Readme](https://github.com/open3e/open3e#readme))
+```
+pip install git+https://github.com/open3e/open3e.git
+```
+Mit diesem Schritt wurde Open3E im Verzeichnis `/home/pi/open3e/.venv/lib/python3.12/site-packages/open3e` installiert, einschließlich aller notwendigen Bibliotheken. Um die Befehle, z.B. `open3e` nutzen zu können, muss die virtuelle Umgebung aktiv sein. Meldet man sich neu am System an, ist dazu folgendes Kommando notwendig: `cd ~/open3e && source .venv/bin/activate`. Ist die virtuelle Umgebung aktiv, erscheint am Beginn des Terminal-Prompts der Text `(.venv)`.
+Möchte man die virtuelle Umgebung verlassen, geht das ganz einfach mit `deactivate`.
 
-## Open3e von Gibhub updaten
-Die Entwicklung schreitet stetig vorran. Wie kann ich die aktuellsten Daten von GitHub laden.
+### Open3E aktualisieren
+Die Entwicklung schreitet stetig voran. Ein Update auf die neuste Version kann einfach durchführt werden:
 
-ToDo
+pip install --upgrade git+https://github.com/open3e/open3e.git
+
+### Open3E nutzen
+Wenn der CAN-Adapter aufgesetzt wurde (siehe [hier](https://github.com/open3e/open3e/wiki/020-Inbetriebnahme-CAN-Adapter-am-Raspberry)), kann nun bereits mit Open3E gearbeitet werden. Eine Übersicht der Befehle erhält man mit
+```
+open3e --help
+```
+Steht der CAN-Adapter als `can0` zu Verfügung, sollte folgender Befehl funktionieren und Datenpunkt 256 vom Viessmann-Hauptgerät auf Adresse 0x680 lesen:
+```
+open3e -c can0 -v -r 256
+```
+Eine ausführliche Beschreibung der Befehle und Parameter gibt es [hier](https://github.com/open3e/open3e/wiki/032-Command-Line-Arguments).
+
+Um das volle Potenzial von Open3E zu nutzen, sollte aber zunächst ein Scan des Systems durchgeführt werden.
 
 # Scannen der Systems
 
-Das Tool _Open3E_depictSytem.py_ scannt das System ab und erstellt die Konfigurationsdatei devices.json sowie die datapoints_Xy.py. Open3Eclient dann mit der Kommandozeilenoption `-cnfg devices.json` ausführen
-
-Der Ablauf von
-
+Das Tool `open3e_depictSystem` scannt das System und erstellt die Konfigurationsdatei `devices.json` sowie die Dateien `Open3Edatapoints_xyz.py`. `open3e` kann dann mit der Kommandozeilenoption `-cnfg devices.json` ausgeführt werden.
+**Damit das funktioniert und die Dateien im richtigen Verzeichnis gespeichert werden, muss die in den vorigen Schritten angelegte virtuelle Umgebung aktiv sein und das Arbeitsverzeichnis stimmen:**
 ```
-python3 Open3E_depictSystem.py
+cd ~/open3e && source .venv/bin/activate
+```
+Nun kann der Scan gestartet werden:
+```
+open3e_depictSystem -c can0
 ```
 
-ist sehr zeitaufwendig, dies kann einige Minuten in Anspruch nehmen.
+Der Scan ist sehr zeitaufwendig und kann einige Minuten in Anspruch nehmen.
 
-# Args per File übergeben
-
-ihr könnt jetzt die Kommandozeilenargumente in eine Datei schreiben und die einfach mit '@FILENAME' aufrufen. Ein Template mit Namen args ist auch beigefügt, drin steht
+# Kommandozeilenargumente per File übergeben
+Die Kommandozeilenargumente können nun in einer Datei abgelegt werden und mit `@FILENAME` an Open3E übergeben werden. Ein Template mit Namen args auf Github verfügbar, drin steht
 
 ![HerrP_0-1700582677300](https://github.com/TheSmartGerman/open3e/assets/9676982/dbc5339f-a4a7-4724-b4ab-4d9330ba2034)
 
 Sollte in vielen Fällen passen, ansonsten einfach entsprechend bearbeiten. Der Aufruf von open3e erfolgt dann einfach mit
 
 ```
-python3 Open3Eclient.py @args
+open3e @args
 ```
-ihr könnt auch noch Argumente wie -r 256 und so dahinter schreiben und natürlich auch im args File ergänzen.
+weitere Argumente wie `-r 256` können zusätzlich angegeben werden (also `open3e @args -r 256`) oder im args File ergänzt werden.
 
-Hier noch eine Umfangreichere Konfig:
+Hier noch eine umfangreichere Konfigurationsdatei:
 
 ```
 --can
@@ -88,70 +120,56 @@ oder über die *.json
 devices.json
 ```
 
-## MQTT mit Username/Password
-
-Falls Du MQTT mit Username und Passwort verwendest, musst Du diese Angaben in einer Option zusammenfassen, siehe Readme:
-
-`-muser MQTTUSER:PASSW`
-
-## Hinweise
-- seitdem es depictSystem gibt, sollte eigentlich überhaupt nicht mehr mit -dev irgwas gearbeitet werden, sondern nur noch mit -cnfg devices.json (oder kurz -cnfg dev geht auch).
-
- 
-
-Die datapointsVdens, Vcal, VX3, ... sind nicht mehr auf Stand (oder auf einem ganz bestimmten) und passen in vielen Fällen nicht zur Anlage. 
-
-# Script bei Systemstart automatisch starten
-
-Hier verwendet _systemd_ letztlich hat [diese Anleitung](https://www.codementor.io/@ufuksfk/how-to-run-a-python-script-in-linux-with-systemd-1nh2x3hi0e) zum Erfolg geführt -> Script im Verzeichnis ausführen. Mit dem Ausführen des Python Scripts in _/usr/bin/python_ mit dem Übergabeparamter @args war nicht möglich. Vermutlich muss das "args" File auch kopiert werden. Daher die folgende Lösung:
-
-Erst einmal einen Service anlegen, hier passend open3e benannt:
-
+# Open3E als Service einrichten und bei Systemstart automatisch starten
+### Service `open3e.service` anlegen, passend zur bisher beschriebenen Installation in einer virtuellen Umgebung:
 ```
 sudo nano /lib/systemd/system/open3e.service
 ```
 
-Script anlegen, Achtung auf User anpassen
-
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/aa8b0be0-7138-43ce-b115-cdff0746b5f8)
-
-```shell
+Folgenden Text in die Datei einfügen und diese speichern (<STRG>-O und <STRG>-X).
+```
 [Unit]
 Description=Open3e Service Script
 After=multi-user.target
 
 [Service]
 Type=simple
-ExecStartPre=/bin/sleep 30
+ExecStartPre=/bin/sleep 5
 Restart=on-failure
-User=your-user-name
-ExecStart=/bin/bash -c 'cd /home/your-user-name/open3e/ && python Open3Eclient.py @args'
+User=pi
+ExecStart=/bin/bash -c 'cd /home/pi/open3e && /home/pi/open3e/.venv/bin/open3e @args'
 
 [Install]
 WantedBy=multi-user.target
 ```
-Laut Anleitung die Berechtigung anpssen:
+Auf anderen Systemen ggg. User und Pfade anpassen.
+Es wurde eine Wartezeit von 5 Sekunden vor dem Start von open3e festgelegt (`ExecStartPre=/bin/sleep 5`). Dies sollte ausreichen, um alle Komponenten zu starten, insbesondere den CAN-Adapter. Ggf. diese Wartezeit verlängern.
+Sämtliche Kommandozeilenargumente müssen in der Datei `/home/pi/open3e/args` gespeichert sein, siehe oben.
 
+### Berechtigung anpassen
 ```
 sudo chmod 644 /lib/systemd/system/open3e.service
 ```
 
-Nun einen Reload durchführen und den Service aktivieren:
-
+### Reload durchführen und den Service aktivieren
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable open3e.service
 ```
 
-Nun kann der Status abgefragt werden:
-
+Nun kann der Status abgefragt werden
 ```
 systemctl status open3e.service
 ```
 
-![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/7c56cfd9-6502-4c5e-8ddc-33bed0f301a5)
+Beim Systemstart sollte nun open3e automatisch gestartet werden. Bei Abbrüchen von Open3E, z.B. wegen Timeout auf dem CAN-Bus, erfolgt ein automatischer Neustart.
 
-Weitere Kommandos die hilfreich sein können:
+### Service manuell starten
+```
+sudo systemctl start open3e.service
+```
+
+### Weitere Kommandos die hilfreich sein können
 ```
 # start a service
 sudo systemctl start application.service
@@ -176,13 +194,6 @@ sudo systemctl disable application.service
 systemctl status application.service
 ```
 
-Sollte sowohl der CAN und open3e eingerichtet worden sein, kann testweise ein Neustart erfolgen. Wenn alles erfolgreich war, sollte das CAN-Interface aktiv sein und open3e "aktive (running)"
-
-## systemd und Virtual Environment
-
-siehe hierzu auch den Beitrag [Virtual Environment](https://github.com/open3e/open3e/issues/98) von @fabian727 
-
-## Fehlerbehebung
 
 
 
