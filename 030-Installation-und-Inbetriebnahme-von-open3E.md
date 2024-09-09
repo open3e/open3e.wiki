@@ -1,6 +1,6 @@
 
 # Raspberry aufsetzen
-Im Internet gibt es genug Anleitungen ein Raspberry aufzusetzen. Diese ist sicher sehr Umfangreich: https://www.raspberrypi.com/documentation/computers/getting-started.html
+Im Internet gibt es genug Anleitungen ein Raspberry aufzusetzen. Diese ist sicher sehr umfangreich: https://www.raspberrypi.com/documentation/computers/getting-started.html
 
 Empfehlung (persönlicher Geschmack):
 - Mit Raspberry Pi Imager SD-Karte erstellen
