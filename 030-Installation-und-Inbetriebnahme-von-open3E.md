@@ -31,7 +31,7 @@ mkdir ~/open3e && cd ~/open3e
 
 ### Virtuelle Umgebung erstellen und aktivieren
 ```
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 ```
 ### Open3E installieren (siehe auch [Readme](https://github.com/open3e/open3e#readme))
 ```
