@@ -50,7 +50,7 @@ Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate
 
 ```bash
 sudo ip link set can0 type can bitrate 250000
-sudo ifconfig can0 up
+sudo ip link set can0 up
 ```
 
 
