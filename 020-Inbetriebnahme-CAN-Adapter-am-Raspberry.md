@@ -128,7 +128,7 @@ sudo systemctl restart systemd-networkd
 Püfen ob die CAN-Einstellungen passen, die Bitrate sollte nun auf 250000 stehen
 
 ```
-ip -details link show can0
+ip -details -statistics link show can0
 ```
 
 Sollte es Probleme geben, kann der Status wie folgt abgefragt werden:
