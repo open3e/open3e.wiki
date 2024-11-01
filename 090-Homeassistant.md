@@ -781,4 +781,6 @@ echo "Set MQTT Config for PVProductionToday"
 ```
 
 
+## weitere Beispile
 
+findet ihr auch unter https://github.com/open3e/open3e/discussions/54
