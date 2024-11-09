@@ -189,6 +189,9 @@ Auszug aus der Viessmann Planungsanleitung (6175107 DE 3/2023)
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/10b5ec52-cc94-4ed6-9d55-ce9e422ff081)
 
 # Verbindung mit Open3E
+
+_**ACHTUNG!** Folgendes stammt noch aus der Zeit vor pip Installation! Starten von open3e bitte entsprechend dem README ( https://github.com/open3e/open3e#usage )_   
+
 Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
 ```
