@@ -235,3 +235,7 @@ Wer das Entwickeln von Open3E unterstützen möchte, setzt diesen Schalter und s
 Das Setzen des Schalters erfolgt durch einfaches Aufführen in der Kommandozeile.
 
 `python3 Open3E_depictSystem.py -s`
+
+Wir, das Entwicklerteam, versichern die absolut vertrauliche Behandlung Euer Daten. Wer die Daten(inhalte) nicht teilen möchte, lässt die _virtdata_6**.txt_ weg und schickt uns nur die _devices.json_ und die _Open3Edatapoints_6**.py_. 
+Danke!
+Phil
