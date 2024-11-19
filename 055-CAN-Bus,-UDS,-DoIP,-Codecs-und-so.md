@@ -34,10 +34,14 @@ Der ganze Kram kommt nach wie vor aus der Kommunikation in und mit Kraftfahrzeug
 ### Codecs, datapoints Dateien
 Pier-Yves hat sein System so aufgebaut, dass es die Datenbytes eines Datenpunktes gleich in eine menschenlesbare Form umwandelt (dekodiert oder auch enkodiert beim Schreiben) mittels **Codec**. Diese **Codecs** haben wir für jeden Datenpunkt in die **Open3Edatapoints\**.py** Dateien reingeschrieben und in **Open3Ecodecs.py** definiert. Warum es mehrere datapoints Dateien gibt wird gleich erklärt.
 
-### ECU
+### ECU-Adressen
 Eine **ECU** (Electronic Control Unit) ist ein Steuergerät. In fast jedem Viessmann E3 Gerät gibt es mehrere davon (wie auch im Auto - Motorsteuergerät, Steuergeräte für die Xenon Scheinwerfer, ...), und gewöhnlich auch ein Führungsgerät, die **MCU** (Main Control Unit). Dieses hat bei E3 immer die Adresse (tx COB-ID) 680h und antwortet unter 690h.
 
 Leider hat Viessmann die Kodierung der Daten der Datenpunkte nicht durchgängig gemacht, sondern machmal hat die gleiche Parameternummer auf unterschiedlichen Steuergeräten (**ECU**s) etwas unterschiedliche Formate/Inhalte. Deswegen die unterschiedlichen datapoints Dateien für unterschiedliche ECUs. Die Kennzeichnung der datapoints Datei erfolgt hierbei mittel per Unterstrich angehängter tx COB-ID des Gerätes (ECU). Die Geschichte mit den datapoints Dateien und dem **Overlay Mechanismus** habe ich ja mal grob [hier](https://github.com/open3e/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenhänge) beschrieben.
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
+
+|ECU-Abkürzung|ECU-Name|Beschreibung|ECU-Adresse|
+|---|---|---|---|
+|HPMU|Heat Pump Management Unit|Hauptsteuergerät der Vitocal|Vitocal Standalone: 0x680|
 
