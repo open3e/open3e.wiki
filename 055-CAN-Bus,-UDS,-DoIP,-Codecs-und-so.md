@@ -44,4 +44,9 @@ Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen 
 |ECU-Abkürzung|ECU-Name|Beschreibung|ECU-Adresse|
 |---|---|---|---|
 |HPMU|Heat Pump Management Unit|Hauptsteuergerät der Vitocal|Vitocal Standalone: 0x680|
+|EHCU|Electronic Heater Control Unit|Regelungselektronik Inneneinheit Vitocal|Vitocal Standalone: 0x6CF|
+|VCMU|Vapor Cycle Management Unit|Kältekreisregler Außeneinheit Vitocal|Vitocal Standalone: 0x68C|
+|HMI|Human Machine Interface|Bedienteil Inneneinheit Vitocal|Vitocal Standalone: 0x684|
+|BACKENDGATEWAY|TCU Gateway 1|Hauptsteuergerät der Vitocal|Vitocal Standalone: 0x6C5|
+|BACKENDGATEWAY|TCU Gateway 2|Hauptsteuergerät der Vitocal|Vitocal Standalone: 0x6CF|
 
