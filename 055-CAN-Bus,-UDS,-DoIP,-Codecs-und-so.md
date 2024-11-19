@@ -49,10 +49,10 @@ Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen 
 |HMI|Human Machine Interface|Bedienteil Inneneinheit Vitocal|Vitocal Standalone: 0x684|
 |BACKENDGATEWAY|TCU Gateway 1|Backend Verbindung Internet / Mobilfunk?|Vitocal Standalone: 0x6C5|
 |BACKENDGATEWAY|TCU Gateway 2|Backend Verbindung Internet / Mobilfunk?|Vitocal Standalone: 0x6CF|
-|EMCU / EMCUMASTER|Electric Main Control Unit|Backend Verbindung Internet / Mobilfunk?|Vitocharge Standalone: 0x680|
-|BMCU|Battery Management Control Unit|Backend Verbindung Internet / Mobilfunk?|Vitocharge Standalone: 0x68F|
-|HMI|Human Machine Interface|Backend Verbindung Internet / Mobilfunk?|Vitocharge Standalone: 0x684|
-|INVERTER|Wechselrichter|Backend Verbindung Internet / Mobilfunk?|Vitocharge Standalone: 0x6C2|
+|EMCU / EMCUMASTER|Electric Main Control Unit|Hauptsteuergerät VitoCharge|Vitocharge Standalone: 0x680|
+|BMCU|Battery Management Control Unit|Batteriemanagement VitoCharge|Vitocharge Standalone: 0x68F|
+|HMI|Human Machine Interface|Bedienteil Inneneinheit VitoCharge|Vitocharge Standalone: 0x684|
+|INVERTER|Wechselrichter|Wechselrichter VitoCharge|Vitocharge Standalone: 0x6C2|
 |BACKENDGATEWAY|TCU Gateway|Backend Verbindung Internet / Mobilfunk?|Vitocharge Standalone: 0x6C3|
 |CSC|Cell Supervision Controller 1|Batteriemodulüberwachung 1|Vitocharge Standalone: 0x6CC|
 |CSC|Cell Supervision Controller 2|Batteriemodulüberwachung 2|Vitocharge Standalone: 0x6CD|
