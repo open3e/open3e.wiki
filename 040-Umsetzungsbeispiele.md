@@ -9,3 +9,6 @@ https://github.com/MyHomeMyData/iob.vis.vitocal250
 
 ## Demo - Heizkurve für 2 Heizkreise schreiben - Demo
 
+## Info - Anlagenkonfigurationen der Unterstützer
+
+
