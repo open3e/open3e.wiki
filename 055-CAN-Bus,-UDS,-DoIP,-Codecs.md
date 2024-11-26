@@ -41,7 +41,7 @@ Leider hat Viessmann die Kodierung der Daten der Datenpunkte nicht durchgängig 
  
 Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen Datenpunkte aufzuzählen, damit es bei einem ReadAll (--scanall) nicht zu einem Fehler kommt, weil ein Datenpunkt nicht gelesen werden kann, weil er nicht da ist.
 
-|ECU-Abkürzung|ECU-Name|Beschreibung|ECU-Adresse|
+|ECU-Abkürzung|ECU-Name|Beschreibung|ECU-Adresse am internen Bus|
 |---|---|---|---|
 |HPMU / HPMUMASTER|Heat Pump Management Unit|Hauptsteuergerät der Vitocal|Vitocal Standalone: 0x680|
 |EHCU|Electronic Heater Control Unit|Regelungselektronik Inneneinheit Vitocal|Vitocal Standalone: 0x6CF|
