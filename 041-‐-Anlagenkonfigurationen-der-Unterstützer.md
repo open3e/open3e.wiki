@@ -1,3 +1,6 @@
+Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall kann man jemanden finden, der eine ähnliche Konfiguration hat. Für das möglichst breite Testen von Open3E wäre es optimal, wenn möglichst verschiedene Konfigurationen vorhanden sind.
+
+
 |User|Anlagen-Konfiguration|Beschreibung|Open3e Umsetzung|
 |---|---|---|---|
 |@Philip-Wiege|Vitocal 250-A|Nur FBH ohne Puffer, 1 Heizkreis, WW Speicher|Raspberry Pi am externen CAN Bus + HomeAssistant|
