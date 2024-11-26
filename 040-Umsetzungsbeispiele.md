@@ -9,10 +9,4 @@ https://github.com/MyHomeMyData/iob.vis.vitocal250
 
 ## Demo - Heizkurve für 2 Heizkreise schreiben - Demo
 
-# Info - Anlagenkonfigurationen der Unterstützer
-
-|User|Anlagen-Konfiguration|Beschreibung|Open3e Umsetzung|
-|---|---|---|---|
-|@Philip-Wiege|Vitocal 250-A|Nur FBH ohne Puffer, 1 Heizkreis, WW Speicher|Raspberry Pi am externen CAN Bus + HomeAssistant|
-
 
