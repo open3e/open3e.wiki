@@ -4,3 +4,4 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |User|Anlagen-Konfiguration|Beschreibung|Open3e Umsetzung|
 |---|---|---|---|
 |@Philip-Wiege|Vitocal 250-A|Nur FBH ohne Puffer, 1 Heizkreis, WW Speicher|Raspberry Pi am externen CAN Bus + HomeAssistant|
+|@TheSmartGerman|Vitocal 250-A|2 Heizkreis FBH + HZK, HZ Puffer 600L, WW 250L Puffer|Raspberry Pi ?2? am externen CAN Bus + HomeAssistant|
