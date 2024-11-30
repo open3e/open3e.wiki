@@ -6,3 +6,4 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |@Philip-Wiege|Vitocal 250-A|Nur FBH ohne Puffer, 1 Heizkreis, WW Speicher|Raspberry Pi am externen CAN Bus + HomeAssistant|
 |@TheSmartGerman|Vitocal 250-A|2 Heizkreis FBH + HZK, HZ Puffer 600L, WW 250L Puffer|Raspberry Pi ?2? am externen CAN Bus + HomeAssistant|
 |@Dreman65|Vitodens 300-W-B3HG|1 Heizkreis, nur HZK, WW Speicher 160L|Raspberry PI4 (64-bit-bookworm light), iobroker + e3oncan-Adapter, Waveshare 2-CH CAN HAT am internen CAN Bus|
+|@flo2307|Vitocharge VX3|12kWp, 10kWh Battery|Raspberry PI4 (64-bit), am externen CAN Bus + HomeAssistant|
