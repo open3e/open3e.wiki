@@ -44,7 +44,7 @@ DID 2855, MixerOneCircuitFrostProtectionConfiguration, enthält zunächst ein By
  
 -9.0degC -> -90 -> 0xFFA6 -> A6FF lsb..msb
 
-Das erste Byte wird unverändert übernommen, damit ergibt sich dann das Kommando zum Schreiben der Frostschutzgrenze auf -9degC
+Das erste Byte wird unverändert übernommen, damit ergibt sich dann das Kommando zum Schreiben der Frostschutzgrenze auf -9°C
 
 `-raw -w 2855=01A6FF`
 
