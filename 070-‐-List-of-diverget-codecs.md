@@ -6,6 +6,7 @@ if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matc
 
 
 ## Vitodens 300-W
+        274 : O3EComplexType(9, "OutsideTemperatureSensor", [O3EInt16(2, "Actual", signed=True), O3EInt16(2, "Average", signed=True), O3EInt16(2, "Minimum", signed=True), O3EInt16(2, "Maximum", signed=True), O3EByteVal(1, "Unknown")]),
         627 : O3EUtf8(12, "CentralHeatingOneCircuitName"),
         628 : O3EUtf8(12, "CentralHeatingTwoCircuitName"),
         629 : O3EUtf8(12, "CentralHeatingThreeCircuitName"),
