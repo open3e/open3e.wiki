@@ -12,4 +12,5 @@ Inhalt des Wikis
 - [ioBroker Adapter](095-ioBroker-Adapter)
 - [Begriffe erklärt](055-CAN-Bus,-UDS,-DoIP,-Codecs-und-so)
 - [Über open3e hinaus](099-Über-openE3-hinaus-‐-Smart-Grid-Ready)
+- und noch vieles mehr - siehe rechts bzw. unten
 
