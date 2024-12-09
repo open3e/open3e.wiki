@@ -2,7 +2,7 @@
 if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matching DID and data length. 
 
 ## Vitocal 250-A
-        2334 : O3EComplexType(3, "EvaporatorVaporTemperatureSensor",[O3EInt16(2, "Temperature", scale=0.1, signed=True), O3EByteVal(1, "Status")]),
+        2334 : O3EComplexType(3, "EvaporatorVaporTemperatureSensor",[O3EInt16(2, "Temperature", scale=10, signed=True), O3EByteVal(1, "Status")]),
 
 
 ## Vitodens 300-W
