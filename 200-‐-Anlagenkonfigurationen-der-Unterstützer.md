@@ -10,3 +10,4 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |@riessal|Vitocal 250-A|FBH + Puffer, 1 Heizkreis, WW Speicher, Wohnraumlüftung|Raspberry Pi am externen CAN Bus + HomeAssistant auf Raspberry Pi5|
 |@DpunktS|Vitocal 250-A, Vitoair FS 300E|2 Heizkreise FBH + HK + Puffer, WW Speicher|Raspberry Pi Zero 2W als Multihost Slave, interner CAN Bus, e3oncan iobroker Adapter|
 |@MacNM|Vitocal 250-A + Vitocharge VX3|2 Heizkreise, Pufferspeicher 500l, WW Speicher|Raspberry Pi3 am externen CAN Bus + HomeAssistant auf IntelNUC|
+|@KKeXX|Vitocal 250-A|1 Heizkreis HK, Pufferspeicher 100l, WW 300l|Raspberry Pi4 am externen CAN Bus + Openhab|
