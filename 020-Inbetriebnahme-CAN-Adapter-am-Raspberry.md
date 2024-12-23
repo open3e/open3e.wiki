@@ -55,8 +55,7 @@ dmesg | grep CAN
 Damit das CAN Interface verwendet werden kann, muss es mit der richtigen Bitrate gestartet werden.
 
 ```bash
-sudo ip link set can0 type can bitrate 250000
-sudo ip link set can0 up
+sudo ip link set can0 up type can bitrate 250000
 ```
 
 
