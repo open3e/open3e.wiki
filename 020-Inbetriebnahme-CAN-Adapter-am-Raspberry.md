@@ -28,7 +28,7 @@ Noch zu prüfen, aber es scheint ein 3D-Druck Gehäuse zu geben:
 
 ## Weitere CAN-Adapter
 
-weitere CAN-Adapter hier einfügen
+[DSD TECH USB zu CAN Bus Adapter basierend auf Open Hardware Canable](https://www.amazon.de/dp/B0BQ5G3KLR)
 
 # CAN Interface auf Funktion prüfen
 Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` können angeschlossene USB Geräte angezeigt werden. Ist dies der Fall sollte als weiters Interface _can0_ zur Verfügung stehen.
