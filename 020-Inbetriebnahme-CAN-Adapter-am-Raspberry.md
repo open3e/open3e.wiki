@@ -27,8 +27,11 @@ Noch zu prüfen, aber es scheint ein 3D-Druck Gehäuse zu geben:
 - https://www.printables.com/de/model/463413-usb2can-enclosure
 
 ## Weitere CAN-Adapter
+Ein weiterer USB-CAN-Adapter ohne Serielle Schnittstelle. Die CAN-Leitung wird direkt am Adapter angeschlossen. Funktioniert mit Open3e und Vitocal 250.
 
 [DSD TECH USB zu CAN Bus Adapter basierend auf Open Hardware Canable](https://www.amazon.de/dp/B0BQ5G3KLR)
+
+![grafik](https://m.media-amazon.com/images/I/61BUOXvZd6L._AC_SX679_.jpg)
 
 # CAN Interface auf Funktion prüfen
 Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` können angeschlossene USB Geräte angezeigt werden. Ist dies der Fall sollte als weiters Interface _can0_ zur Verfügung stehen.
