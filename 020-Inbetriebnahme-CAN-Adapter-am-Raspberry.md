@@ -31,7 +31,7 @@ Ein weiterer USB-CAN-Adapter ohne Serielle Schnittstelle und mit ~20€ relativ 
 
 [DSD TECH USB zu CAN Bus Adapter basierend auf Open Hardware Canable](https://www.amazon.de/dp/B0BQ5G3KLR)
 
-![grafik](https://m.media-amazon.com/images/I/61BUOXvZd6L._AC_SX679_.jpg)
+![grafik](https://github.com/user-attachments/assets/a8ca6810-10ba-4fa3-a463-5f33728634af)
 
 # CAN Interface auf Funktion prüfen
 Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` können angeschlossene USB Geräte angezeigt werden. Ist dies der Fall sollte als weiters Interface _can0_ zur Verfügung stehen.
