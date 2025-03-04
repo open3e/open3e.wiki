@@ -6,6 +6,10 @@ Systemkonfiguration und Diagnose für Wärmepumpen mit Viessmann One Base
 
 [Serviceanleitung](https://static.viessmann.com/resources/technical_documents/DE/de/VSA/6179923VSA00001_1.pdf?#pagemode=bookmarks&zoom=page-fit&view=Fit)
 
+Systemkonfiguration und Diagnose für Wärmepumpen mit Viessmann One Base
+**Vitocal 150-A/151-A/250-A/252-A**
+
+[Servicedokument](https://static.viessmann.com/resources/technical_documents/DE/de/VSA/6200041VSA00007_1.pdf)
 
 ***
 ## VX3
