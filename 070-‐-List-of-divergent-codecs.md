@@ -17,6 +17,9 @@ if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matc
         632 : O3EUtf8(12, "CentralHeatingSixCircuitName"),
         633 : O3EUtf8(12, "CentralHeatingSevenCircuitName"),
         634 : O3EUtf8(12, "CentralHeatingEightCircuitName"),
+        1606: O3EComplexType(8, "IntervalStrategyProperties", [O3EByteVal(1, "Integral_EIN_AUS"), O3EByteVal(1, "Unknown"), O3EInt16(2, "Brennerpause_Min"), O3EInt16(2, "Brennerpause_Max"), O3EInt16(2, "Integralwert", scale=1)]),
+        381 : O3EComplexType(4, "CentralHeatingPump", [O3EByteVal(1, "State"), O3EInt8(1, "TargetValue"), O3EInt8(1, "Actual"), RawCodec(1, "Unknown")]), # Unit %
+        1432 : O3EComplexType(4, "CentralHeatingPumpPerformance", [RawCodec(2, "unknown"), O3EByteVal(1, "Restfoerderhoehe"), O3EByteVal(1, "Differenzdruck")]),
 ```
 
 ## Vitocal 252-A AWOT-E-AC 251.A13
