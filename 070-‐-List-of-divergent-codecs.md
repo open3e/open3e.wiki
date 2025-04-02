@@ -8,7 +8,6 @@ if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matc
 
 ## Vitodens 300-W
 ```
- 364 : O3EComplexType(6, "Flame", [O3EInt8(1, "Flame"), RawCodec(2, "Unknown"), O3EInt16(2, "IonizationCurrent", scale = 100), O3EByteVal(1,"Status")]), # Unit µA, Ionsationsstrom
  627 : O3EUtf8(12, "CentralHeatingOneCircuitName"),
  628 : O3EUtf8(12, "CentralHeatingTwoCircuitName"),
  629 : O3EUtf8(12, "CentralHeatingThreeCircuitName"),
