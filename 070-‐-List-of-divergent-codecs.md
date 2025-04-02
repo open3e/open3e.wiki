@@ -8,33 +8,33 @@ if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matc
 
 ## Vitodens 300-W
 ```
- 627 : O3EUtf8(12, "CentralHeatingOneCircuitName"),
- 628 : O3EUtf8(12, "CentralHeatingTwoCircuitName"),
- 629 : O3EUtf8(12, "CentralHeatingThreeCircuitName"),
- 630 : O3EUtf8(12, "CentralHeatingFourCircuitName"),
+        627 : O3EUtf8(12, "CentralHeatingOneCircuitName"),
+        628 : O3EUtf8(12, "CentralHeatingTwoCircuitName"),
+        629 : O3EUtf8(12, "CentralHeatingThreeCircuitName"),
+        630 : O3EUtf8(12, "CentralHeatingFourCircuitName"),
 
 Open3Edatapoints_680.py
-1006 : O3EComplexType(3, "TargetQuickMode", [O3EByteVal(1, "SetModeOneTimesHotWater"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1007 : O3EComplexType(3, "CurrentQuickMode", [O3EByteVal(1, "ModeOneTimesHotWater"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1008 : O3EComplexType(3, "MixerOneCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1009 : O3EComplexType(3, "MixerTwoCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1010 : O3EComplexType(3, "MixerThreeCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1011 : O3EComplexType(3, "MixerFourCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1024 : O3EComplexType(3, "MixerOneCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1025 : O3EComplexType(3, "MixerTwoCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1026 : O3EComplexType(3, "MixerThreeCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1027 : O3EComplexType(3, "MixerFourCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
-1100 : O3EComplexType(3, "CentralHeatingPumpMinimumMaximumLimit", [O3EByteVal(1, "RangeLow"), O3EByteVal(1, "RangeHigh"), O3EByteVal(1, "Setpoint")]),
-1101 : O3EComplexType(3, "DomesticHotWaterPumpMinimumMaximumLimit", [O3EByteVal(1, "RangeLow"), O3EByteVal(1, "RangeHigh"), O3EByteVal(1, "Setpoint")]),
-1102 : O3EComplexType(3, "MixerOneCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
-1103 : O3EComplexType(3, "MixerTwoCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
-1104 : O3EComplexType(3, "MixerThreeCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
-1105 : O3EComplexType(3, "MixerFourCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+       1006 : O3EComplexType(3, "TargetQuickMode", [O3EByteVal(1, "SetModeOneTimesHotWater"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1007 : O3EComplexType(3, "CurrentQuickMode", [O3EByteVal(1, "ModeOneTimesHotWater"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1008 : O3EComplexType(3, "MixerOneCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1009 : O3EComplexType(3, "MixerTwoCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1010 : O3EComplexType(3, "MixerThreeCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1011 : O3EComplexType(3, "MixerFourCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1024 : O3EComplexType(3, "MixerOneCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1025 : O3EComplexType(3, "MixerTwoCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1026 : O3EComplexType(3, "MixerThreeCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1027 : O3EComplexType(3, "MixerFourCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+       1100 : O3EComplexType(3, "CentralHeatingPumpMinimumMaximumLimit", [O3EByteVal(1, "RangeLow"), O3EByteVal(1, "RangeHigh"), O3EByteVal(1, "Setpoint")]),
+       1101 : O3EComplexType(3, "DomesticHotWaterPumpMinimumMaximumLimit", [O3EByteVal(1, "RangeLow"), O3EByteVal(1, "RangeHigh"), O3EByteVal(1, "Setpoint")]),
+       1102 : O3EComplexType(3, "MixerOneCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+       1103 : O3EComplexType(3, "MixerTwoCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+       1104 : O3EComplexType(3, "MixerThreeCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+       1105 : O3EComplexType(3, "MixerFourCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
 
 Open3Edatapoints_688.py
-356 : O3EInt16(2, "MainPowerSupplyValue"),
-374 : O3EInt16(2, "FanCurrentSpeed", scale=1),	
-376 : O3EComplexType(9, "MassFlowSensor", [O3EInt16(2, "CurrentValue", scale = 100), O3EInt16(2, "Min", scale=100),O3EInt16(2, "Max" ,scale=100), O3EInt16(2, "DeltaT"), O3EByteVal(1,"State")]), # Unit: vermutlich l/sekunde, K
+       356 : O3EInt16(2, "MainPowerSupplyValue"),
+       374 : O3EInt16(2, "FanCurrentSpeed", scale=1),	
+       376 : O3EComplexType(9, "MassFlowSensor", [O3EInt16(2, "CurrentValue", scale = 100), O3EInt16(2, "Min", scale=100),O3EInt16(2, "Max" ,scale=100), O3EInt16(2, "DeltaT"), O3EByteVal(1,"State")]), # Unit: vermutlich l/sekunde, K
 
 ```
 
