@@ -20,6 +20,66 @@ if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matc
         1606: O3EComplexType(8, "IntervalStrategyProperties", [O3EByteVal(1, "Integral_EIN_AUS"), O3EByteVal(1, "Unknown"), O3EInt16(2, "Brennerpause_Min"), O3EInt16(2, "Brennerpause_Max"), O3EInt16(2, "Integralwert", scale=1)]),
         381 : O3EComplexType(4, "CentralHeatingPump", [O3EByteVal(1, "State"), O3EInt8(1, "TargetValue"), O3EInt8(1, "Actual"), RawCodec(1, "Unknown")]), # Unit %
         1432 : O3EComplexType(4, "CentralHeatingPumpPerformance", [RawCodec(2, "unknown"), O3EByteVal(1, "Restfoerderhoehe"), O3EByteVal(1, "Differenzdruck")]),
+
+
+ref https://github.com/open3e/open3e/discussions/27#discussioncomment-12692758
+
+Open3Edatapoints_688.py
+356 : O3EInt16(2, "MainPowerSupplyValue"),
+374 : O3EInt16(2, "FanCurrentSpeed", scale=1),	
+
+Open3Edatapoints.py
+364 : O3EComplexType(6, "Flame", [O3EByteVal(1, "state"), RawCodec(5, "Unknown")]),
+373 : O3EInt16(2, "FanTargetSpeed", scale=1),
+424 : O3EComplexType(9, "MixerOneCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+426 : O3EComplexType(9, "MixerTwoCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+428 : O3EComplexType(9, "MixerThreeCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+430 : O3EComplexType(9, "MixerFourCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+432 : O3EComplexType(9, "MixerFiveCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+434 : O3EComplexType(9, "MixerSixCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+436 : O3EComplexType(9, "MixerSevenCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+438 : O3EComplexType(9, "MixerEightCircuitRoomTemperatureSetpoint", [O3EInt16(2, "Comfort", signed=True), O3EInt16(2, "Standard", signed=True), O3EInt16(2, "Reduced", signed=True), O3EInt16(2, "Increased", signed=True),  O3EByteVal(1, "Duration")]),
+505 : O3EComplexType(3, "Date", [O3EByteVal(1, "Day"), O3EByteVal(1, "Month"), O3EByteVal(1, "Year")]),
+506 : O3EComplexType(3, "Time", [O3EByteVal(1, "Hours"), O3EByteVal(1, "Minutes"), O3EByteVal(1, "Seconds")]),       	
+531 : O3EComplexType(2, "DomesticHotWaterOperationState",[O3EByteVal(1,"ModeStandard"),O3EByteVal(1,"State")]),
+596 : O3EByteVal(1, "CentralHeatingPartLoadPercent"),
+597 : O3EByteVal(1, "DomesticHotWaterPartLoadPercent"),
+
+Open3Edatapoints_680.py
+1006 : O3EComplexType(3, "TargetQuickMode", [O3EByteVal(1, "SetModeOneTimesHotWaterTo2"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1007 : O3EComplexType(3, "CurrentQuickMode", [O3EByteVal(1, "ModeOneTimesHotWater"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1008 : O3EComplexType(3, "MixerOneCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1009 : O3EComplexType(3, "MixerTwoCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1010 : O3EComplexType(3, "MixerThreeCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1011 : O3EComplexType(3, "MixerFourCircuitTargetQuickMode", [O3EByteVal(1, "SetModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1024 : O3EComplexType(3, "MixerOneCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1025 : O3EComplexType(3, "MixerTwoCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1026 : O3EComplexType(3, "MixerThreeCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+1027 : O3EComplexType(3, "MixerFourCircuitCurrentQuickMode", [O3EByteVal(1, "ModeParty"), O3EByteVal(1, "State"), RawCodec(1, "Unknown")]),
+	
+Open3Edatapoints.py
+1098 : O3EComplexType(20, "GasProperties", [O3EInt32(4, "Rate", scale = 100), RawCodec(10, "Unknown"), O3EInt16(2, "VolumeCorrectionFactor", scale=10000), O3EInt32(4, "CalorificValue", scale=10000)]),
+1100 : O3EComplexType(3, "CentralHeatingPumpMinimumMaximumLimit", [O3EByteVal(1, "RangeLow"), O3EByteVal(1, "RangeHigh"), O3EByteVal(1, "Setpoint")]),
+1101 : O3EComplexType(3, "DomesticHotWaterPumpMinimumMaximumLimit", [O3EByteVal(1, "RangeLow"), O3EByteVal(1, "RangeHigh"), O3EByteVal(1, "Setpoint")]),
+1102 : O3EComplexType(3, "MixerOneCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+1103 : O3EComplexType(3, "MixerTwoCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+1104 : O3EComplexType(3, "MixerThreeCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+1105 : O3EComplexType(3, "MixerFourCircuitPumpMinimumMaximumLimit", [O3EByteVal(1, "MinSpeed"), O3EByteVal(1, "MaxSpeed"), RawCodec(1, "Unknown")]),
+1139 : O3EComplexType(7, "CentralHeatingCurveAdaptionParameter", [O3EInt16(2, "TemperatureHigh", signed=True), O3EInt16(2, "TemperatureLow", signed=True), RawCodec(3, "Unknown")]),
+1346 : O3EComplexType(12, "HeatEngineStatistical", [O3EInt32(4, "OperatingHours", scale = 1), O3EInt32(4, "BurnerHours", scale = 1), O3EInt32(4, "BurnerStarts", scale = 1)]),
+1432 : O3EComplexType(4, "CentralHeatingPumpPerformance", [RawCodec(2, "Unknown"), O3EByteVal(1, "ResidualHead"), O3EByteVal(1, "DifferentialPressure")]),
+1606 : O3EComplexType(8, "IntervalStrategyProperties", [O3EByteVal(1, "State"), RawCodec(1, "unknown"), O3EInt16(2, "BurnerOffMinTime"), O3EInt16(2, "BurnerOffMaxTime"), O3EInt16(2, "IntegralValue", scale=1)]),
+2353 : O3EComplexType(4, "TargetDemandHeatProducer", [O3EByteVal(1, "StateHeating"), O3EInt16(2, "FlowTemperature"), O3EByteVal(1, "Modulation")]),
+
+ref https://github.com/open3e/open3e/discussions/27#discussioncomment-12698294
+
+im DID 364 der Vitodens steckt auch der Ionisationsstrom:
+364 : O3EComplexType(6, "Flame", [O3EInt8(1, "Flame"), RawCodec(2, "Unknown"), O3EInt16(2, "IonizationCurrent", scale = 100), O3EByteVal(1,"Status")]), # Unit µA
+
+auch interessant:
+_Open3Edatapoints_688.py
+376 : O3EComplexType(9, "MassFlowSensor", [O3EInt16(2, "CurrentValue", scale = 100), O3EInt16(2, "Min", scale=100),O3EInt16(2, "Max" ,scale=100), O3EInt16(2, "DeltaT"), O3EByteVal(1,"State")]), # Unit: vermutlich l/sekunde, K
+
 ```
 
 ## Vitocal 252-A AWOT-E-AC 251.A13
