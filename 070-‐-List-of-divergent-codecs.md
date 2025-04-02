@@ -71,6 +71,7 @@ Open3Edatapoints.py
 1606 : O3EComplexType(8, "IntervalStrategyProperties", [O3EByteVal(1, "State"), RawCodec(1, "unknown"), O3EInt16(2, "BurnerOffMinTime"), O3EInt16(2, "BurnerOffMaxTime"), O3EInt16(2, "IntegralValue", scale=1)]),
 2353 : O3EComplexType(4, "TargetDemandHeatProducer", [O3EByteVal(1, "StateHeating"), O3EInt16(2, "FlowTemperature"), O3EByteVal(1, "Modulation")]),
 
+
 ref https://github.com/open3e/open3e/discussions/27#discussioncomment-12698294
 
 im DID 364 der Vitodens steckt auch der Ionisationsstrom:
