@@ -6,4 +6,5 @@ If you have two CAN busses eg. can0 for Vitocal and can1 for Vitodens, you need 
 et voilà :-)
 
 If you're using ioBroker, use two instances of the ioBroker Adapter 'e3oncan' instead of dealing with open3e.
-  
+
+hint: to make sure Vcal is always on can0 and Vdens is always on can1, ideally use udev to get a fix mapping. see [here](https://github.com/open3e/open3e/blob/00e76f839dc1d8bcc2a311035a137ded7148d4e9/bestPractices/USB%20Adapter%20and%20udev.md#usb-adapter-automatisch-starten-und-konfigurieren-mit-udev-regeln)
