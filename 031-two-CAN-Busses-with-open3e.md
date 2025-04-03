@@ -5,5 +5,5 @@ If you have two CAN busses eg. can0 for Vitocal and can1 for Vitodens, you need 
 
 et voilà :-)
 
-If you're using ioBroker, use two instances of the ioBroker Adapter e3onCAN instead of dealing with open3e.
+If you're using ioBroker, use two instances of the ioBroker Adapter 'e3oncan' instead of dealing with open3e.
   
