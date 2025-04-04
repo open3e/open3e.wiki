@@ -120,6 +120,20 @@ oder über die *.json
 devices.json
 ```
 
+# Mehrere unabhängige Geräte mit open3E betreiben
+Werden mehrere Geräte unabhängig voneinander genutzt, z.B. eine Vitocal und Vitoair, die nicht per CAN vernetzt sind, können beide Geräte über jeweils einen eigenen USB2CAN-Adapter mit open3E betrieben werden. Es ist dabei nur **eine** Installation von open3e notwendig. Wurde die Installation durchgeführt wie oben beschrieben, geht man so vor:
+* 2 Unterverzeichnisse anlegen: `mkdir ~/open3e/device0 && mkdir ~/open3e/device1`
+* venv aktivieren: `source ~/open3e/.venv/bin/activate`
+* Scan für die Device 0 (z.B. Vitocal) ausführen: `cd ~/open3e/device0 && open3e_depictSystem -c can0`
+* Scan für die Device 1 (z.B. Vitoair) ausführen: `cd ~/open3e/device1 && open3e_depictSystem -c can1`
+* Die beiden Scans können auch parallel in zwei Terminalfenstern laufen
+* Nach erfolgreichen Scans nutzt man open3e im jeweiligen Verzeichnis wie oben beschrieben. Für Device 0 also beispielsweise mit
+  * `cd ~/open3e/device0 && source ~/open3e/.venv/bin/activate`
+  * `open3e --can can0 -cnfg devices.json --verbose --mqtt <ip>:1883:open3e/device0 -mfstr {ecuAddr:03X}/{didNumber:04d}_{didName}  --listen open3e/device0`
+* Für jedes Device muss ggf. ein eigener Service eingerichtet werden, siehe nächster Abschnitt.
+* Wichtig ist auch, die korrekte Zuordnung der beiden USB2CAN-Adapter sicherzustellen. Das kann per udev erfolgen, siehe [hier](https://github.com/open3e/open3e/blob/master/bestPractices/USB%20Adapter%20and%20udev.md).
+* Weitere Infos gibt es [hier](https://github.com/open3e/open3e/discussions/223#discussioncomment-12705987). 
+
 # Open3E als Service einrichten und bei Systemstart automatisch starten
 ### Service `open3e.service` anlegen, passend zur bisher beschriebenen Installation in einer virtuellen Umgebung:
 ```
