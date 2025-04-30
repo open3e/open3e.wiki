@@ -21,21 +21,21 @@ import threading
 import paho.mqtt.client as mqtt
 
 # MQTT-Broker -------------
-BROKER = "192.168.1.106"   # anpassen!
+BROKER = "192.168.1.106"   # adjust!
 PORT = 1883
 TOPIC = "open3e/cmnd"
 mqtt_client = mqtt.Client()
 
-#--------------------------
-# hier die Jobs definieren!
-#--------------------------
+#----------------------------------------
+# define jobs and request intervals here
+#----------------------------------------
 joblist = [
     # (interval/0.1s, addr, [did1, did2, ...])
     (100, 0x680, [256]),   # 10 sec
     (50, 0x680, [257, 258]),
     (30, 0x68c, [456, 567, 678]),
     (5, 0x6a1, [378]),    # 0,5 sec
-    # ... soviele du willst
+    # ... as much as you like
 ]
 
 queue = []
