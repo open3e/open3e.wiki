@@ -8,7 +8,7 @@ In a realy system with VX3 and Vcal after 226104 DID request the following value
 * maximum: 140ms
 * average: 8ms 
 
-So usually communication does not take too long, but if you prefer to request some 'slow' values less frequently than others, you may do. I did a small python script for you where you can define groups of did requested with a defined interval:
+So usually communication does not take too long, but if you prefer to request some 'slow' values less frequently than others, you may do. I did a small python script for you where you can define groups of dids requested with a defined interval:
 
 ## The script
 
@@ -71,4 +71,4 @@ if __name__ == "__main__":
     main()
 ```
 
-to lower the resource consumption, you may replace `time.sleep(0.1)` in the end of the main loop by `time.sleep(1)` what changes the unit/granularity of the request interval in the joblist to 1 second.
+to lower the resource consumption, you may replace `time.sleep(0.1)` at the end of the main loop by `time.sleep(1)` what changes the unit/granularity of the request interval in the joblist to 1 second.
