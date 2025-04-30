@@ -2,7 +2,7 @@
 
 The time for a communication cycle (request & response) does vary. It depends mainly on the current bus traffic and the length of the requested data. Since CAN is a multi-master system, the bus access got to get arbitrated, and the 0x680+ identifiers used with open3e are relatively low priority in a range 0 - 0x7ff.
 
-In a realy system with VX3 and Vcal after 226104 DID request the following values for one communication cycle turned out:
+In a system with VX3 and Vcal after 226104 DID request the following values for one communication cycle turned out:
 
 * minimum: 2ms
 * maximum: 140ms
