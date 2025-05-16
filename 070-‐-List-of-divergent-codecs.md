@@ -148,6 +148,8 @@ Open3Edatapoints_688.py
 ```
         1493 : O3EComplexType(16, "HeatEnginePerformanceStatistics", [O3EInt32(4, "HoursLoadClassOne"), O3EInt32(4,"HoursLoadClassTwo"),O3EInt32(4,"HoursLoadClassThree"),O3EInt32(4,"HoursLoadClassFour")]), # 0-25%, 25-50%, 50-75% and 75-100% _68c.py
         2593 : O3EList(181, "ProductMatrix", [O3EInt8(1, "Count"), O3EComplexType(18, "ListEntries", [RawCodec(2, "Unknown"), O3EUtf8(16, "VIN")])]),
+        3032 : O3EInt16(2, "PrimaryEnergyFactorElectricity", scale=100), # Unit kWh/kWh
+        3036 : O3EInt16(2, "PrimaryEnergyFactorExternalHeater", scale =100), # Unit kWh/kWh
         3366 : O3EComplexType(16, "ElectricalActivePowerStatusReport", [O3EInt32(4,"15MinPower"), O3EInt32(4, "15MinEnergy", scale=10), O3EInt32(4, "Unknown1"), O3EInt32(4, "Unknown2")]), # §14a EnWG Unit W,Wh
         3384 : O3EComplexType(4, "ElectricalActivePowerConsumptionLimitationDefaultValue", [O3EInt16(2, "Default", scale =1), O3EInt16(2, "CurrentValue", scale = 1)]), #250xx Unit W
 
