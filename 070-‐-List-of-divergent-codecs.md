@@ -147,4 +147,6 @@ Open3Edatapoints_688.py
 
 ```
         2593 : O3EList(181, "ProductMatrix", [O3EInt8(1, "Count"), O3EComplexType(18, "ListEntries", [RawCodec(2, "Unknown"), O3EUtf8(16, "VIN")])]),
+        3366 : O3EComplexType(16, "ElectricalActivePowerStatusReport", [O3EInt32(4,"15MinPower"), O3EInt32(4, "15MinEnergy", scale=10), O3EInt32(4, "Unknown1"), O3EInt32(4, "Unknown2")]), # §14a EnWG Unit W,Wh
+      
 ```
