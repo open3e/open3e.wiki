@@ -15,3 +15,4 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |@lgraf| Vitocal 252-A + Vitocharge VX3 8.0a5 + E380CA-1|1 Heizkreis FBH, WW 190l (integriert)|Raspberry Pi2W aktuell nur doip testing (externer CAN Bus in Arbeit) + Homeassistant (Intel amd64) |
 |@MyHomeMyData| Vitocal 252-A + Vitocharge VX3 6.0A + E380CA |1 Heizkreis HK Pufferspeicher 400l, WW 190l (integriert)| Raspberry Pi 5 8GB + ioBroker e3oncan |
 |@hdlange|Vitodens 200-W|1 Heizkreis, nur Heizung|Raspberry Pi Zero 2WH, Waveshare 2-CH CAN HAT+ auf Stecker 91 + HA, [Außensensor synchronisiert mit Wetterstation](https://github.com/hdlange/open3e-configs)|
+|@Backes89| Vitocal 252-A13 |1 Heizkreis, WW 190l (integriert)| Lenovo M710q -> Proxmox (open3e) / ioBroker als LXC + Raspberry Pi 4 4GB + ioBroker als Slave im Multihost mit e3oncan |
