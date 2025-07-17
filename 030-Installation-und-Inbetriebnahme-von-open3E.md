@@ -172,26 +172,35 @@ sudo systemctl start open3e.service
 ### Weitere Kommandos die hilfreich sein können
 ```
 # start a service
-sudo systemctl start application.service
-sudo systemctl start application
+sudo systemctl start open3e.service
+sudo systemctl start open3e
 
 # stop a service
 sudo systemctl stop application.service
 
 # restart a service
-sudo systemctl restart application.service
+sudo systemctl restart open3e.service
 
 # reload a service
-sudo systemctl reload application.service
+sudo systemctl reload open3e.service
 
 # enable a service
-sudo systemctl enable application.service
+sudo systemctl enable open3e.service
 
 # disable a service
-sudo systemctl disable application.service
+sudo systemctl disable open3e.service
 
 # get the status log of a service
-systemctl status application.service
+systemctl status open3e.service
+
+# get journal
+sudo journalctl -u open3e
+
+# recent 100 entries
+sudo journalctl -u open3e -n 100
+
+# of last hour
+sudo journalctl -u open3e --since "1 hours ago"
 ```
 
 
