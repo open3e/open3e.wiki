@@ -70,7 +70,7 @@ Nun kann der Scan gestartet werden:
 open3e_depictSystem -c can0
 ```
 
-Der Scan ist sehr zeitaufwendig und kann einige Minuten in Anspruch nehmen.
+Der Scan ist sehr zeitaufwendig und kann viele Minuten in Anspruch nehmen.
 
 # Kommandozeilenargumente per File übergeben
 Die Kommandozeilenargumente können nun in einer Datei abgelegt werden und mit `@FILENAME` an Open3E übergeben werden. Ein Template mit Namen args auf Github verfügbar, drin steht
