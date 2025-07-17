@@ -106,21 +106,7 @@ devices.json
 
 ```
 
-Die Angabe des Gerätes kann entweder direkt übergeben werden:
-
-```
---dev
-vcal
-```
-
-oder über die *.json
-
-```
---config
-devices.json
-```
-
-# Mehrere unabhängige Geräte mit open3E betreiben
+# Mehrere unabhängige Geräte an unterschiedlichen Bussen mit open3E betreiben
 Werden mehrere Geräte unabhängig voneinander genutzt, z.B. eine Vitocal und Vitoair, die nicht per CAN vernetzt sind, können beide Geräte über jeweils einen eigenen USB2CAN-Adapter mit open3E betrieben werden. Es ist dabei nur **eine** Installation von open3e notwendig. Wurde die Installation durchgeführt wie oben beschrieben, geht man so vor:
 * 2 Unterverzeichnisse anlegen: `mkdir ~/open3e/device0 && mkdir ~/open3e/device1`
 * venv aktivieren: `source ~/open3e/.venv/bin/activate`
