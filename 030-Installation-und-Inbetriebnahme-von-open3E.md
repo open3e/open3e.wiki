@@ -106,7 +106,7 @@ devices.json
 
 ```
 
-# Mehrere unabhängige Geräte an unterschiedlichen Bussen mit open3E betreiben
+# Mehrere unabhängige Geräte mit open3E betreiben
 Werden mehrere Geräte unabhängig voneinander genutzt, z.B. eine Vitocal und Vitoair, die nicht per CAN vernetzt sind, können beide Geräte über jeweils einen eigenen USB2CAN-Adapter mit open3E betrieben werden. Es ist dabei nur **eine** Installation von open3e notwendig. Wurde die Installation durchgeführt wie oben beschrieben, geht man so vor:
 * 2 Unterverzeichnisse anlegen: `mkdir ~/open3e/device0 && mkdir ~/open3e/device1`
 * venv aktivieren: `source ~/open3e/.venv/bin/activate`
@@ -142,7 +142,7 @@ ExecStart=/bin/bash -c 'cd /home/pi/open3e && /home/pi/open3e/.venv/bin/open3e @
 [Install]
 WantedBy=multi-user.target
 ```
-Auf anderen Systemen ggf. User und Pfade anpassen.
+Auf anderen Systemen ggf. **User und Pfade anpassen**.
 Es wurde eine Wartezeit von 5 Sekunden vor dem Start von open3e festgelegt (`ExecStartPre=/bin/sleep 5`). Dies sollte ausreichen, um alle Komponenten zu starten, insbesondere den CAN-Adapter. Ggf. diese Wartezeit verlängern.
 Sämtliche Kommandozeilenargumente müssen in der Datei `/home/pi/open3e/args` gespeichert sein, siehe oben.
 
