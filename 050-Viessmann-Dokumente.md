@@ -19,7 +19,7 @@
 
 * Systemkonfiguration und Diagnose für Wärmepumpen mit Viessmann One Base **VITOCAL 250-SH**
 
-  [Servicedokument](https://static.viessmann.com/resources/technical_documents/DE/de/VSA/6200044VSA00007_1.pdf)
+  [Servicedokument](https://static.viessmann.com/resources/technical_documents/DE/de/VSA/6200044VSA00008_1.pdf)
 
 
 ***
