@@ -30,3 +30,8 @@ Wechselrichter und Stromspeichersystem für Netzparallelbetrieb und
 Ersatzstrombetrieb
 
 [Serviceanleitung](https://static.viessmann.com/resources/product_media/6171301VSA00002_1.PDF?#pagemode=bookmarks&zoom=page-fit&view=Fit)
+
+Vitocharge VX3 400V/3-phasig mit und ohne Batteriemodul, mit und ohne externe PV Anlage, Wärme-
+pumpe, Viessmann Energiemanagement Inside
+
+[4804880_2205_02.pdf](https://github.com/user-attachments/files/21922631/4804880_2205_02.pdf)
