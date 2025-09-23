@@ -42,8 +42,9 @@ Möchte man die virtuelle Umgebung verlassen, geht das ganz einfach mit `deactiv
 
 ### Open3E aktualisieren
 Die Entwicklung schreitet stetig voran. Ein Update auf die neuste Version kann einfach durchführt werden:
-
+```
 pip install --upgrade git+https://github.com/open3e/open3e.git
+```
 
 ### Open3E nutzen
 Wenn der CAN-Adapter aufgesetzt wurde (siehe [hier](https://github.com/open3e/open3e/wiki/020-Inbetriebnahme-CAN-Adapter-am-Raspberry)), kann nun bereits mit Open3E gearbeitet werden. Eine Übersicht der Befehle erhält man mit
