@@ -45,6 +45,10 @@ Die Entwicklung schreitet stetig voran. Ein Update auf die neuste Version kann e
 ```
 pip install --upgrade git+https://github.com/open3e/open3e.git
 ```
+wenn auf den Stand im develop branch upgedatet werden soll
+```
+pip install --upgrade git+https://github.com/open3e/open3e.git@develop
+```
 
 ### Open3E nutzen
 Wenn der CAN-Adapter aufgesetzt wurde (siehe [hier](https://github.com/open3e/open3e/wiki/020-Inbetriebnahme-CAN-Adapter-am-Raspberry)), kann nun bereits mit Open3E gearbeitet werden. Eine Übersicht der Befehle erhält man mit
