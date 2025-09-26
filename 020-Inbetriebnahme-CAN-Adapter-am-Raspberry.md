@@ -177,7 +177,7 @@ Aus der "Montage- und Serviceanleitung für die Fachkraft" (6169469 DE 10/2021)
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/0510532b-5ab5-426f-aa1d-20c6505b0cf9)
 
-
+In der "Montage- und Serviceanleitung für die Fachkraft" (6216437 DE 11/2024) ist bei Stecker 91 die Klemme 2 GND nicht mehr belegt.
 
 # CAN Bus - Aufbau, Terminierung
 
