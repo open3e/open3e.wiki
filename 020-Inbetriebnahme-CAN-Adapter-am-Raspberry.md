@@ -27,6 +27,9 @@ Noch zu prüfen, aber es scheint ein 3D-Druck Gehäuse zu geben:
 - https://www.printables.com/de/model/463413-usb2can-enclosure
 
 ## Weitere CAN-Adapter
+
+Achtung! open3e ist auf SocketCAN ausgerichtet. Adapter wie z.B. der CANable haben per default meist SLCAN Firmware (CAN over serial), das funktioniert dann nicht. CANable mit Candlelight Firmware hingegen sollte gehen. 
+
 Ein weiterer USB-CAN-Adapter ohne Serielle Schnittstelle und mit ~20€ relativ günstig. Die CAN-Leitung wird direkt am Adapter angeschlossen. Funktioniert mit Open3e und Vitocal 250. Der ist allerdings ohne galvanische Trennung.
 
 [DSD TECH USB zu CAN Bus Adapter basierend auf Open Hardware Canable](https://www.amazon.de/dp/B0BQ5G3KLR)
