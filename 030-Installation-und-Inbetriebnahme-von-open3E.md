@@ -219,16 +219,16 @@ This is a high level description with assumption that you already know few thing
 I use Alpine lxc "on" Proxmox. In case of "normal" Alpine proxmox/lxc CAN related steps can be omitted. 
 The steps:
 - create apline lxc (privileged)
-- pass CAN adapter to LXC      
+- pass CAN adapter to LXC [same as here](https://community.viessmann.de/t5/Konnektivitaet/CAN-Bus-Home-Automation-E3-Generation-lokal-und-kostenlos/m-p/458557/highlight/true#M57543)      
        - open to edit lxc .conf file: `nano /etc/pve/nodes/_NODE_/lxc/_ID_.conf`       
-       - add these lines at the end. Note that `can_at_host` is the name of CAN interface at the host. And it's very your system just have it as `can0`. I have multiple CAN interfaces in my system (Victron mk3, JKBMS, o3e) so need to be a bit generic here.     
+       - add these lines at the end. Note that `can_at_host` is the name of CAN interface at the host. It's very likely that at your system you have it as `can0`. I have multiple CAN interfaces in my system (Victron mk3, JKBMS, o3e) so need to be a bit generic here. Also note that `net.1` might be already occupied in your lxc and you need `net.2`. However in this case for sure you certainly know what is needed.     
 ```bash
               lxc.net.1.type: phys
               lxc.net.1.link: can_at_host
               lxc.net.1.flags: up
               lxc.net.1.name: can0 
 ```
-- make auto-config/start for CAN interface. in my case `lxc.net.1.flags: up` takes care about it. The process at the host (any) is well described at open3e.
+- make auto-config/start for CAN interface. in my case `lxc.net.1.flags: up` takes care about it. The part of the process at the host is well described at open3e.
 - install open3e 
 
 
