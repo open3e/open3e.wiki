@@ -211,6 +211,102 @@ sudo journalctl -u open3e --since "1 hours ago"
 
 
 
+# Run open3e as service on Alpine Linux 
+
+This is a high level description with assumption that you already know few things.  
+
+## Alpine Linux (lxc) 
+I use Alpine lxc "on" Proxmox. In case of "normal" Alpine proxmox/lxc CAN related steps can be omitted. 
+The steps:
+- create apline lxc (privileged)
+- pass CAN adapter to LXC 
+       - open to edit lxc .conf file: `nano /etc/pve/nodes/_NODE_/lxc/_ID_.conf`    
+       - add these lines at the end. Note that `can_at_host` is the name of CAN interface at the host. And it's very your system just have it as `can0`. I have multiple CAN interfaces in my system (Victron mk3, JKBMS, o3e) so need to be a bit generic here.     
+```bash
+              lxc.net.1.type: phys
+              lxc.net.1.link: can_at_host
+              lxc.net.1.flags: up
+              lxc.net.1.name: can0 
+```
+- make auto-config/start for CAN interface. in my case `lxc.net.1.flags: up` takes care about it. The process at the host (any) is well described at open3e.
+- install open3e 
+
+
+
+## The script  
+I use open3e in listener mode and communicate with it via mqqt (from Node-Red..). So please adapt the script to your needs. Also you might want to modify script location and relevant paths in it. I just put it under `root`. 
+
+create script: 
+```bash
+nano ./my_o3e_service.sh        
+```
+
+with content:
+```bash
+#!/bin/sh
+
+echo "$(date): enter my_o3e_service script" >> /var/log/my-o3e-service.log
+
+cd /root/open3e 
+/root/open3e/.venv/bin/open3e \
+       --listen green_home/wp/open3e/cmd \
+       --json \
+       --mqtt mqtt-green:1883:green_home/wp/state \
+       --mqttuser green_mqtt:greenmqtt \
+       --mqttformatstring "{ecuAddr:03X}.{didNumber:04d}_{didName}"
+
+echo "$(date):  exit open3e" >> /var/log/my-o3e-service.log
+```
+
+and make it executable:
+```bash
+chmod +x ./my_o3e_service.sh        
+```
+You might want to run the script now to make sure it does exactly what you need/want. 
+
+## The service 
+Below is the adaptation of this tutorial: [Managing System Services in Alpine Linux: Simple Guide](https://krython.com/post/managing-system-services-in-alpine-linux/)  
+ 
+
+create service file: 
+```bash
+nano /etc/init.d/my-o3e-service
+```
+
+with content: 
+```bash
+#!/sbin/openrc-run
+
+name="my-o3e-service"
+description="My custom service to run open3e"
+command="/root/my_o3e_service.sh"
+pidfile="/var/run/my-o3e-service.pid"
+command_background="yes"
+
+depend() {
+    need net
+    after networking
+}
+```
+
+make it executable:  
+```bash
+chmod +x /etc/init.d/my-o3e-service
+```
+
+To test it just run: 
+```bash
+rc-service my-o3e-service start
+rc-service my-o3e-service status
+```
+
+And to add the service to the `default` runlevel so it starts on boot:
+```bash
+rc-update add my-o3e-service default
+```
+
+The end.
+
 
 
  
