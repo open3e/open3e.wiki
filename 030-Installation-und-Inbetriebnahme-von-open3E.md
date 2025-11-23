@@ -219,8 +219,8 @@ This is a high level description with assumption that you already know few thing
 I use Alpine lxc "on" Proxmox. In case of "normal" Alpine proxmox/lxc CAN related steps can be omitted. 
 The steps:
 - create apline lxc (privileged)
-- pass CAN adapter to LXC 
-       - open to edit lxc .conf file: `nano /etc/pve/nodes/_NODE_/lxc/_ID_.conf`    
+- pass CAN adapter to LXC      
+       - open to edit lxc .conf file: `nano /etc/pve/nodes/_NODE_/lxc/_ID_.conf`       
        - add these lines at the end. Note that `can_at_host` is the name of CAN interface at the host. And it's very your system just have it as `can0`. I have multiple CAN interfaces in my system (Victron mk3, JKBMS, o3e) so need to be a bit generic here.     
 ```bash
               lxc.net.1.type: phys
