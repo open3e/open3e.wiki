@@ -213,7 +213,10 @@ sudo journalctl -u open3e --since "1 hours ago"
 
 # Run open3e as service on Alpine Linux 
 
-This is a high level description with assumption that you already know few things.  
+This is a high level description with assumption that you already know few things.   
+Pic below should answer the questions "why should I run Open3E on Alpine Linux?"
+
+<img width="542" height="276" alt="alpine_o3e" src="https://github.com/user-attachments/assets/c981f25e-fe63-4021-a160-232a8cca2824" />  
 
 ## Alpine Linux (lxc) 
 I use Alpine lxc "on" Proxmox. In case of "normal" Alpine proxmox/lxc CAN related steps can be omitted. 
@@ -310,3 +313,4 @@ The end.
 
 
  
+
