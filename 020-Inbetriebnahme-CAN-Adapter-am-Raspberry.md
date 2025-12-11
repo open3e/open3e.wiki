@@ -127,8 +127,9 @@ Name=can0
 BitRate=250K
 RestartSec=100ms
 ```
+Datei speichern und beenden.
 
-Datei speichern und beenden
+Achtung: Die Zeile "RestartSec=100ms" kann unter bestimmten Umständen Probleme verursachen. Ein Hinweis liefert `systemctl status systemd-networkd` : "can0: Failed to set CAN interface configurations: Device doesn't support restart from Bus Off. Operation not supported".
 
 Nun den Dienst neu starten um die Anpassungen zu übernehmen:
 
