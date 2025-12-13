@@ -154,9 +154,11 @@ sudo systemctl status systemd-networkd
 # Geräteverbindung
 ## E380
 
-ACHTUNG! Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht empfehlenswert! Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen. Bei CAN_HI/LO handelt es sich zwar um ein differentielles Signal, jedoch muss jeder Port bei üblichen Transceivern und ebenso bei dem ISO 1050 im Bereich -27..40V gegenüber CAN_GND liegen.
+Diese Anbindung ist bei einem isolierten, also Potential-freien CAN Interface nicht unbedingt empfehlenswert. Ein isolierter Adapter sollte tunlichst an ein Bezugs-Potential gebunden werden, damit die Signale nicht clipen. Bei CAN_HI/LO handelt es sich zwar um ein differentielles Signal, jedoch muss jeder Port bei üblichen Transceivern und ebenso bei dem ISO 1050 im Bereich -27..40V gegenüber CAN_GND liegen.
 
-Es wird dringend empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.
+Es wird empfohlen, den Adapter mit einer 3-Draht-Verbindung an ein Viessmann One-Base Gerät anzuschliessen und nicht an den ohne erkennbaren Ground ausgeführten zugekauften Energiezähler.
+
+Die Erfahrung hat allerdings gezeigt, dass in der Praxis eine 2-Draht Verbindung am Energiezähler häufig trotzdem funktioniert, da im Transceiver eine Beschaltung ist, die bei nicht allzu starken Störeinflüssen das Bezugspotential passend 'zurechtrückt'. Wichtig ist was `ip -details -statistics link show can0` ergibt, auch nach einer Weile Betrieb.
 
 ![grafig](https://github.com/open3e/open3e/assets/56207383/4dc1f542-c6b8-4a54-a371-ae508bf98502)
 
