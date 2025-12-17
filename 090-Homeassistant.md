@@ -1,5 +1,14 @@
 # Homeassistant
-## MQTT Sensor in configuration.yaml anlegen
+
+## Automatisch: Einrichtung durch ein HomeASsistant Addon
+[MojoOli/open3e-ha](https://github.com/MojoOli/open3e-ha)
+
+1. Add this repository as a custom repository in HACS.
+2. Install the addon within HACS.
+3. Install the integration within the settings for regular integrations (outside HACS).
+4. Follow the wizard in HA. To this point of writing: reboot home assistant.
+
+## Manuell: MQTT Sensor in configuration.yaml anlegen
 
 Um die Übersichtlichkeit der configuration.yaml zu wahren, können getrennte MQTT-Config-Dateien genutzt werden.<br>
 Sinnvoll ist es z.B. pro angebundener Hardware eine Datei zu generieren.<br>
@@ -781,6 +790,6 @@ echo "Set MQTT Config for PVProductionToday"
 ```
 
 
-## weitere Beispile
+## weitere Beispiele
 
 findet ihr auch unter https://github.com/open3e/open3e/discussions/54
