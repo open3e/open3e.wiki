@@ -72,3 +72,5 @@ if __name__ == "__main__":
 ```
 
 to lower the resource consumption, you may replace `time.sleep(0.1)` at the end of the main loop by `time.sleep(1)` what changes the unit/granularity of the request interval in the joblist to 1 second.
+
+[diff_jobs_diff_intervals.py](https://github.com/user-attachments/files/25025670/diff_jobs_diff_intervals.py)
