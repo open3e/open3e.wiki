@@ -70,6 +70,16 @@ Die komplexen Adressierungen können auch kombiniert werden:
 
 `-r 256,257,396,0x68C.[257,259,261],1697.327`
  
+Seit einer Weile können auch die einzelnen 'Untereinträge' von komplexen DIDs adressiert werden. Dafür wird der Index des Untereintrags (erster Untereintrag hat den Index 0) per Punkt getrennt an den DID angehängt. Um eine Verwechselung mit ECU.DID zu vermeiden muss dabei immer(!) auch die ECU Adresse mit spezifiziert werden: `ECU.DID.SubIdx`
+
+`-r 0x680.274.0` liest den Untereintrag _Actual_ des Datenpunktes `OutsideTemperatureSensor` auf der ECU _0x680_.
+
+Es besteht inzwischen auch die Möglichkeit, DID und Subs in Klartext zu spezifizieren:
+
+`-r 0x680.OutsideTemperatureSensor.Actual`
+
+Die Adressierung von Untereinträgen ist auch in Verbindung mit `write` Requests möglich, was eine erhebliche Steigerung des Komforts in Zusammenhang mit komplexen DIDs bedeutet.
+
 
 ## zyklisches Lesen per Kommandozeile
 ### -t | --timestep
