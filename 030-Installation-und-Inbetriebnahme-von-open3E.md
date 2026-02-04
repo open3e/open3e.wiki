@@ -55,9 +55,9 @@ Wenn der CAN-Adapter aufgesetzt wurde (siehe [hier](https://github.com/open3e/op
 ```
 open3e --help
 ```
-Steht der CAN-Adapter als `can0` zu Verfügung, sollte folgender Befehl funktionieren und Datenpunkt 256 vom Viessmann-Hauptgerät auf Adresse 0x680 lesen:
+Steht der CAN-Adapter als `can0` zu Verfügung (ansonsten per Option `-c` übergeben), sollte folgender Befehl funktionieren und Datenpunkt 256 vom Viessmann-Hauptgerät auf Adresse 0x680 lesen:
 ```
-open3e -c can0 -v -r 256
+open3e -r 256 -v
 ```
 Eine ausführliche Beschreibung der Befehle und Parameter gibt es [hier](https://github.com/open3e/open3e/wiki/032-Command-Line-Arguments).
 
