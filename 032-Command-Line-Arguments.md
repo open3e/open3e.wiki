@@ -56,7 +56,7 @@ Es kann immer nur ein Datenpunkt pro Aufruf geschrieben werden. Schreiben kann n
 
 Bei vielen Datentypen ist inzwischen auch das Schreiben von 'Klarwerten' implementiert, also
 
-`-w 0x6A1.927=2` oder `-w 2855.1=-9.0` 
+`-w 0x6A1.927=2` oder `-w 0x680.2855.1=-9.0` 
 
 Gegebenfalls mal in die codecs.py schauen.
 
