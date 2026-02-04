@@ -31,7 +31,7 @@ Soll von einem anderen als dem Führungsgerät (also von einer von der Default E
 `-r 0x68C.256` oder gleichbedeutend `-r 1676.256`
 
 ### -w | --write
-Mit diesem Argument wird Open3e angewiesen, einen Wert auf einen Datenpunkt zu schreiben. Bislang müssen hierbei hexadezimale Raw-Werte verwendet werden, es muss also gleichzeitig die Option `-raw` gesetzt sein. Soll der DomesticHotWaterTemperatureSetpoint (DID 396) auf 47°C geschrieben werden, lautet das Kommandozeilenargument hierfür
+Mit diesem Argument wird Open3e angewiesen, einen Wert auf einen Datenpunkt zu schreiben. Bislang (_edit:_ nicht mehr - siehe unten) müssen hierbei hexadezimale Raw-Werte verwendet werden, es muss also gleichzeitig die Option `-raw` gesetzt sein. Soll der DomesticHotWaterTemperatureSetpoint (DID 396) auf 47°C geschrieben werden, lautet das Kommandozeilenargument hierfür
 
 `-raw -w 396=D601`
 
@@ -54,7 +54,11 @@ Soll auf eine andere als die Default-ECU Adresse geschrieben werden, so muss die
 
 Es kann immer nur ein Datenpunkt pro Aufruf geschrieben werden. Schreiben kann nicht zusammen mit einer anderen Funktion (Lesen, MQTT Listen) verwendet werden.
 
-Bei vielen Datentypen ist inzwischen auch das Schreiben von 'Klarwerten' implementiert. Gegebenfalls man in die codecs.py schauen.
+Bei vielen Datentypen ist inzwischen auch das Schreiben von 'Klarwerten' implementiert, also
+
+`-w 0x6A1.927=2` oder `-w 2855.1=-9.0` 
+
+Gegebenfalls mal in die codecs.py schauen.
 
 ### komplexe Adressierung
 
