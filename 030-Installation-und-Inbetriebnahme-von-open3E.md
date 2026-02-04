@@ -78,16 +78,19 @@ open3e_depictSystem -c can0
 Der Scan ist sehr zeitaufwendig und kann viele Minuten in Anspruch nehmen.
 
 # Kommandozeilenargumente per File übergeben
-Die Kommandozeilenargumente können nun in einer Datei abgelegt werden und mit `@FILENAME` an Open3E übergeben werden. Ein Template mit Namen args auf Github verfügbar, drin steht
+Die Kommandozeilenargumente können nun in einer Datei abgelegt werden und mit `@FILENAME` an Open3E übergeben werden. Ein Template mit Namen _args_ ist auf Github verfügbar, drin steht
 
-![HerrP_0-1700582677300](https://github.com/TheSmartGerman/open3e/assets/9676982/dbc5339f-a4a7-4724-b4ab-4d9330ba2034)
+<img width="409" height="230" alt="grafik" src="https://github.com/user-attachments/assets/2bec5e83-7ae6-4b64-8274-efa1fa837bc0" /><br>
 
-Sollte in vielen Fällen passen, ansonsten einfach entsprechend bearbeiten. Der Aufruf von open3e erfolgt dann einfach mit
+Das sollte in vielen Fällen passen, ansonsten einfach entsprechend bearbeiten. 
 
+Der Aufruf von open3e erfolgt dann einfach mit
 ```
 open3e @args
 ```
-weitere Argumente wie `-r 256` können zusätzlich angegeben werden (also `open3e @args -r 256`) oder im args File ergänzt werden.
+Dabei steht die _args_ Datei dann im Arbeitsverzeichnis, also in dem Verzeichnis, in dem der Aufruf von open3e erfolgt. Steht die _args_ Datei irgendwoanders, muss der kompette Pfad übergeben werden. 
+
+Weitere Argumente wie `-r 256` können zusätzlich angegeben werden (also `open3e @args -r 256`) oder im args File ergänzt werden.
 
 Hier noch eine umfangreichere Konfigurationsdatei:
 
@@ -108,8 +111,9 @@ mqttusr:mqttpw
 open3e/cmnd
 --config
 devices.json
-
 ```
+
+**Wichtig!** Am Ende der letzten Zeile darf kein Zeilenumbruch stehen, da ansonsten der Interpreter die leere Zeile am Ende anmäkelt.
 
 # Mehrere unabhängige Geräte mit open3E betreiben
 Werden mehrere Geräte unabhängig voneinander genutzt, z.B. eine Vitocal und Vitoair, die nicht per CAN vernetzt sind, können beide Geräte über jeweils einen eigenen USB2CAN-Adapter mit open3E betrieben werden. Es ist dabei nur **eine** Installation von open3e notwendig. Wurde die Installation durchgeführt wie oben beschrieben, geht man so vor:
