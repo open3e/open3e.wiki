@@ -72,7 +72,7 @@ cd ~/open3e && source .venv/bin/activate
 ```
 Nun kann der Scan gestartet werden:
 ```
-open3e_depictSystem -c can0
+open3e_depictSystem -c can0 -s
 ```
 
 Der Scan ist sehr zeitaufwendig und kann viele Minuten in Anspruch nehmen.
@@ -119,8 +119,8 @@ devices.json
 Werden mehrere Geräte unabhängig voneinander genutzt, z.B. eine Vitocal und Vitoair, die nicht per CAN vernetzt sind, können beide Geräte über jeweils einen eigenen USB2CAN-Adapter mit open3E betrieben werden. Es ist dabei nur **eine** Installation von open3e notwendig. Wurde die Installation durchgeführt wie oben beschrieben, geht man so vor:
 * 2 Unterverzeichnisse anlegen: `mkdir ~/open3e/device0 && mkdir ~/open3e/device1`
 * venv aktivieren: `source ~/open3e/.venv/bin/activate`
-* Scan für die Device 0 (z.B. Vitocal) ausführen: `cd ~/open3e/device0 && open3e_depictSystem -c can0`
-* Scan für die Device 1 (z.B. Vitoair) ausführen: `cd ~/open3e/device1 && open3e_depictSystem -c can1`
+* Scan für die Device 0 (z.B. Vitocal) ausführen: `cd ~/open3e/device0 && open3e_depictSystem -c can0 -s`
+* Scan für die Device 1 (z.B. Vitoair) ausführen: `cd ~/open3e/device1 && open3e_depictSystem -c can1 -s`
 * Die beiden Scans können auch parallel in zwei Terminalfenstern laufen
 * Nach erfolgreichen Scans nutzt man open3e im jeweiligen Verzeichnis wie oben beschrieben. Für Device 0 also beispielsweise mit
   * `cd ~/open3e/device0 && source ~/open3e/.venv/bin/activate`
