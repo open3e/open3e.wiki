@@ -21,6 +21,14 @@
 
   [Servicedokument](https://static.viessmann.com/resources/technical_documents/DE/de/VSA/6200044VSA00008_1.pdf)
 
+* **WAGO Gateway** Datenpunktliste Vitocal deutsche Version
+
+  [WAGO Datenpunktliste (6196307 Kundendatenpunktliste Vitocal).pdf](https://github.com/user-attachments/files/25317137/WAGO.Datenpunktliste.6196307.Kundendatenpunktliste.Vitocal.pdf)
+
+* **WAGO Gateway** Datenpunktliste Vitocal englische Version (mit DeepL übersetzt aus deutscher Version)
+
+  [WAGO Datenpunktliste (6196307 Kundendatenpunktliste Vitocal) en-US DeepL.pdf](https://github.com/user-attachments/files/25317162/WAGO.Datenpunktliste.6196307.Kundendatenpunktliste.Vitocal.en-US.DeepL.pdf)
+
 
 ***
 ## VX3
