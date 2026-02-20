@@ -113,3 +113,67 @@
 
 ## Data points of VX3
 <img width="1147" height="797" alt="vx3_schema_energiefluss_dids" src="https://github.com/user-attachments/assets/f4ccc944-c105-4afb-9d9a-8865e08f248e" />
+
+|  Did | ID   | Codec | Length | Unit  |  Description |  Access | Further info |
+| ---: | :--- | :---  | ---:   | :---: |  :--- | :---:  | :---         |
+|**1603**|[**PointOfCommonCouplingPower**](## "Actual Power at Point of Common Coupling")|*O3EComplexType*|4||Actual Power at Point of Common Coupling|ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)|
+| |- [ActivePower](## "Active Power")|O3EInt16|2|W|Active Power|||
+| |- [ReactivePower](## "Reactive Power")|O3EInt16|2|VA|Reactive Power|||
+|**1603**|[**PointOfCommonCouplingPower**](## "Actual Power at Point of Common Coupling")|*O3EComplexType*|12||Actual Power at Point of Common Coupling|ro||
+| |- [ActivePower](## "Active Power")|O3EInt16|2|W|Active Power|||
+| |- [ReactivePower](## "Reactive Power")|O3EInt16|2|VA|Reactive Power|||
+| |- [ActivePowerDup](## "Active Power Duplicate")|O3EInt16|2|W|Active Power Duplicate|||
+| |- PadZeros|O3EInt16|2|||||
+| |- [ReactivePowerDup](## "Reactive Power Duplicate")|O3EInt16|2|VA|Reactive Power Duplicate|||
+| |- PadOnes|O3EInt16|2|||||
+|**1664**|[**ElectricalEnergyStorageStateOfCharge**](## "SoC of Battery")|O3EInt8|1|%|SoC of Battery|ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)|
+|**1690**|[**ElectricalEnergySystemPhotovoltaicStatus**](## "Actual Power of Photovoltaic")|*O3EComplexType*|17||Actual Power of Photovoltaic|ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)|
+| |- ActivePower cumulated|O3EInt16|2|W||||
+| |- RectivePower cumulated|O3EInt16|2|VA||||
+| |- ActivePower String C|O3EInt16|2|W||||
+| |- RectivePower String C|O3EInt16|2|VA||||
+| |- ActivePower String B|O3EInt16|2|W||||
+| |- RectivePower String B|O3EInt16|2|VA||||
+| |- ActivePower String A|O3EInt16|2|W||||
+| |- RectivePower String A|O3EInt16|2|VA||||
+| |- OpMode|O3EInt8|1|||||
+|**1801**|[**ElectricalEnergyStorageEnergyTransferStatistic**](## "Statistics of Transfered Electrical Energy")|*O3EComplexType*|40||Statistics of Transfered Electrical Energy|ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)|
+| |- BatteryChargeToday|O3EInt32|4|Wh||||
+| |- BatteryChargeWeek|O3EInt32|4|Wh||||
+| |- BatteryChargeMonth|O3EInt32|4|Wh||||
+| |- BatteryChargeYear|O3EInt32|4|Wh||||
+| |- BatteryChargeTotal|O3EInt32|4|Wh||||
+| |- BatteryDischargeToday|O3EInt32|4|Wh||||
+| |- BatteryDischargeWeek|O3EInt32|4|Wh||||
+| |- BatteryDischargeMonth|O3EInt32|4|Wh||||
+| |- BatteryDischargeYear|O3EInt32|4|Wh||||
+| |- BatteryDischargeTotal|O3EInt32|4|Wh||||
+|**1802**|[**EnergyProductionPhotovoltaic**](## "Statistics of Photovoltaic Production")|*O3EComplexType*|80||Statistics of Photovoltaic Production|ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)|
+| |- PhotovoltaicProductionToday|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionWeek|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionMonth|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionYear|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionTotal|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionToday1|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionWeek1|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionMonth1|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionYear1|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionTotal1|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionToday2|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionWeek2|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionMonth2|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionYear2|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionTotal2|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionToday3|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionWeek3|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionMonth3|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionYear3|O3EInt32|4|Wh||||
+| |- PhotovoltaicProductionTotal3|O3EInt32|4|Wh||||
+|**1834**|[**ElectricalEnergyStorageStateOfEnergy**](## "SoC of Battery")|*O3EComplexType*|4||SoC of Battery|ro||
+| |- StateOfEnergy|O3EInt16|2|Wh||||
+| |- Unknown|O3EInt16|2|||||
+|**1836**|[**ElectricalEnergyStorageCurrentPower**](## "Current Power for Battery Discharging (positive values) and Charging (negative values)")|O3EInt32|4|W|Current Power for Battery Discharging (positive values) and Charging (negative values)|ro||
+|**535**|[**ObjectElectricalEnergyStatistical**](## "Cumulative Grid Energy Statistics")|*O3EComplexType*|12||Cumulative Grid Energy Statistics|ro|[Link](https://github.com/open3e/open3e/wiki/036-DoI-%E2%80%90-Data-points-of-Interest/#data-points-of-vx3)|
+| |- GridFeedInEnergy|O3EInt32|4|kWh||||
+| |- GridSuppliedEnergy|O3EInt32|4|kWh||||
+| |- ProducedEnergy|O3EInt32|4|kWh||||
