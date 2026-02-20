@@ -1,6 +1,10 @@
 # This page provides an overview of the most important data points
 
-## Data points relevant for heat pump curcuit of Vitocal 250
+[Vitocal](#data-points-of-vitocal-250)
+
+[VX3](#data-points-of-vx3)
+
+## Data points of Vitocal 250
 <img width="1689" height="820" alt="VitoCal-252 Schema Kältekreis DIDs" src="https://github.com/user-attachments/assets/6cd47ddf-d733-41ed-8d6a-8dc1f0e3a2f3" />
 
 |  Did | ID   | Codec | Length | Unit  |  Description |  Access | Further info |
@@ -106,3 +110,6 @@
 | |- Maximum|O3EInt16|2|[°C](## "°C or °F (system configuration)")||||
 | |- Average|O3EInt16|2|[°C](## "°C or °F (system configuration)")||||
 | |- [SensorStatus](## "{0: no_error, 1: interruption, 2: short_circuit, 3: electrical_fault, 4: not_available, 5: invalidates}")|O3EEnum|1|||||
+
+## Data points of VX3
+<img width="1147" height="797" alt="vx3_schema_energiefluss_dids" src="https://github.com/user-attachments/assets/f4ccc944-c105-4afb-9d9a-8865e08f248e" />
