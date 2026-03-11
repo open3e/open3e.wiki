@@ -23,7 +23,8 @@
 
 * **WAGO Gateway** Datenpunktliste Vitocal deutsche Version
 
-  [WAGO Datenpunktliste (6196307 Kundendatenpunktliste Vitocal).pdf](https://github.com/user-attachments/files/25317137/WAGO.Datenpunktliste.6196307.Kundendatenpunktliste.Vitocal.pdf)
+  [WAGO Datenpunktliste (6196307 Kundendatenpunktliste Vitocal).pdf](https://github.com/user-attachments/files/25317137/WAGO.Datenpunktliste.6196307.Kundendatenpunktliste.Vitocal.pdf)<br>
+[6196307_Datenpunktliste_03-25.pdf](https://github.com/user-attachments/files/25888026/6196307_Datenpunktliste_03-25.pdf)
 
 * **WAGO Gateway** Datenpunktliste Vitocal englische Version (mit DeepL übersetzt aus deutscher Version)
 
