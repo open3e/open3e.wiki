@@ -189,7 +189,8 @@ In der "Montage- und Serviceanleitung für die Fachkraft" (6216437 DE 11/2024) i
 
 Ein CAN Bus soll gewöhnlich in Form eines linienförmigen Hauptstranges aufgebaut werden und an jedem der zwei Enden mit je genau einem Widerstand a 120 (121) Ohm zwischen CAN_HI und CAN_LO beschaltet sein. 
 
-<img width="330" height="165" alt="grafik" src="https://github.com/user-attachments/assets/e314fd56-2e15-4407-b712-fe62265b11e4" /><br>
+<img width="480" height="240" alt="grafik" src="https://github.com/user-attachments/assets/e9996ccd-e8ef-42f6-9f6a-280c6c119840" />
+<br>
 
 Zu hoher oder zu niedriger Widerstand auf dem Bus ist eine der häufigsten Ursachen von Kommunikationsproblemen beim CAN Bus. Eine wichtige Aufgabe der Widerstände ist es, einen rezessiven Zustand (also alle Treiber hochohmig) auf 0 Volt Differenzspannung 'zusammen zu ziehen'. Bei zu hohem Widerstand wird das Signal nicht schnell genug klein genug, bei zu niedigem Widerstand schafft es der eine dann dominate Driver nicht, das Signal schnell genug hoch zu bekommen - so ein Bus hat auch immer eine Kapazität, die so gering wie möglich gehalten werden sollte. Stichleitungen sollen vergleichsweise kurz gehalten werden, CAN ist da aber nicht sonderlich empfindlich. 
 
