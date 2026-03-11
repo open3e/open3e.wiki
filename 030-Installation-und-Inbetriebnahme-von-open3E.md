@@ -49,7 +49,7 @@ wenn auf den Stand im develop branch upgedatet werden soll
 ```
 pip install --upgrade git+https://github.com/open3e/open3e.git@develop
 ```
-um garantiert upzudaten auch wenn die Versionsnummer gleich geblieben ist
+um garantiert upzudaten auch wenn die Versionsnummer gleich geblieben ist (geht natürlich auch ohne _@develop_ um aus main upzudaten)
 ```
 pip install --upgrade --force-reinstall --no-cache-dir git+https://github.com/open3e/open3e.git@develop
 ```
