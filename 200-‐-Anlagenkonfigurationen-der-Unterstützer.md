@@ -15,6 +15,7 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |@lgraf| Vitocal 252-A + Vitocharge VX3 8.0a5 + E380CA-1|1 Heizkreis FBH, WW 190l (integriert)|Raspberry Pi2W aktuell nur doip testing (externer CAN Bus in Arbeit) + Homeassistant (Intel amd64) |
 |@MyHomeMyData| Vitocal 252-A + Vitocharge VX3 6.0A + E380CA |1 Heizkreis HK Pufferspeicher 400l, WW 190l (integriert)| Raspberry Pi 5 8GB + ioBroker e3oncan |
 |@hdlange|Vitodens 200-W|1 Heizkreis, nur Heizung|Raspberry Pi Zero 2WH, Waveshare 2-CH CAN HAT+ auf Stecker 91 + HA, [Außensensor synchronisiert mit Wetterstation](https://github.com/hdlange/open3e-configs)|
+|@ranma|Vitodens 200-W B2HH-19|2 Heizkreise (HK, FBH mit Mischer und Wärmetauscher), ADIO modul EM-M1/EM-MX, Caleffi Sepcoll hydr. Weiche , WW Verticell-HG/A 160L|Radxa Rock 3a, Canable v2.0 pro Klon an Stecker 91|
 |@Backes89| Vitocal 252-A13 |1 Heizkreis, WW 190l (integriert)| Lenovo M710q - Proxmox VM (open3e) / Proxmox LXC ioBroker als Master + Raspberry Pi 4 4GB mit ioBroker als Slave im Multihost mit e3oncan |
 |@Cheriour|Vitocharge VX3 + E380CA|11kWp, 5kWh Battery|noch in Arbeit (Windows server mit PEAK CAN Bus + HomeAssistant auf HyperV)|
 |@FRMB6|Vitocharge VX3|9,6kWp, 10kWh Battery + 6,2 kWp|Virtuelle Ubuntu Maschine auf einem Mac mini an dem auch beide CAN Bus Module angeschlossen sind, weitere virtuelle Maschine für HA |
