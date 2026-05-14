@@ -7,7 +7,7 @@ Wenn ihr anderen Usern die Sache einfacher machen wollt, gern auch her mit euren
 
 https://github.com/MyHomeMyData/iob.vis.vitocal250
 
-# Vitocal Kältekreis in Home Assistant
+# Vitocal 250 Kältekreis in Home Assistant
 
 <img width="640" alt="Vitocal_250A_Heizbetrieb" src="https://github.com/user-attachments/assets/eaae55c3-0a23-4f35-936a-c87cb6db9525" /><br>
 (soon coming...)
