@@ -10,38 +10,38 @@ https://github.com/MyHomeMyData/iob.vis.vitocal250
 # Vitocal 250 Kältekreis in Home Assistant
 
 <img width="640" alt="Vitocal_250A_Heizbetrieb" src="https://github.com/user-attachments/assets/eaae55c3-0a23-4f35-936a-c87cb6db9525" /><br>
-## Für diese Visualisierung in HA habe ich nachfolgende Datenpunkte aus open3e verwendet.
-sensor.2806_refrigerationcircuitoperationmode
-sensor.274_outsidetemperaturesensor
-sensor.vitocal_cop_wert (bei Bedarf)
-sensor.1769_primaryinlettemperaturesensor
-sensor.1776_primarycircuitfantwo
-sensor.1775_primarycircuitfanone
-binary_sensor.2351_heatpumpcompressor
-sensor.2735_fourthreewayvalvevalvecurrentposition
-sensor.2806_refrigerationcircuitoperationmode
-sensor.381_centralheatingpump
-sensor.269_returntemperaturesensor
-sensor.1770_secondaryoutlettemperaturesensor
-sensor.318_waterpressuresensor
-sensor.2496_currentthermalcapacitysystem
-sensor.2487_currentelectricalpowerconsumptionelectricheater
-sensor.3016_heatingbuffertemperaturesensor
-sensor.271_domestichotwatersensor
-sensor.355_secondaryheatexchangerliquidtemperaturesensor
-sensor.389_electronicexpansionvalveonecurrentpositionpercent
-sensor.2333_economizerliquidtemperaturesensor
-sensor.320_primaryheatexchangerliquidtemperaturesensor
-sensor.391_electronicexpansionvalvetwocurrentpositionpercent
-sensor.2334_evaporatorvaportemperaturesensor
-sensor.2569_compressorspeedrps
-sensor.2346_compressorspeedpercent
-sensor.2488_currentelectricalpowerconsumptionsystem
-sensor.1772_compressoroiltemperaturesensor
-sensor.324_compressoroutlettemperaturesensor
-sensor.325_compressoroutletpressuresensor
-sensor.322_compressorinletpressuresensor
-sensor.321_compressorinlettemperaturesensor
+### ## Für diese Visualisierung in HA haben wir nachfolgende Datenpunkte aus open3e verwendet.
+sensor.2806_refrigerationcircuitoperationmode<br>
+sensor.274_outsidetemperaturesensor<br>
+sensor.vitocal_cop_wert (bei Bedarf)<br>
+sensor.1769_primaryinlettemperaturesensor<br>
+sensor.1776_primarycircuitfantwo<br>
+sensor.1775_primarycircuitfanone<br>
+binary_sensor.2351_heatpumpcompressor<br>
+sensor.2735_fourthreewayvalvevalvecurrentposition<br>
+sensor.2806_refrigerationcircuitoperationmode<br>
+sensor.381_centralheatingpump<br>
+sensor.269_returntemperaturesensor<br>
+sensor.1770_secondaryoutlettemperaturesensor<br>
+sensor.318_waterpressuresensor<br>
+sensor.2496_currentthermalcapacitysystem<br>
+sensor.2487_currentelectricalpowerconsumptionelectricheater<br>
+sensor.3016_heatingbuffertemperaturesensor<br>
+sensor.271_domestichotwatersensor<br>
+sensor.355_secondaryheatexchangerliquidtemperaturesensor<br>
+sensor.389_electronicexpansionvalveonecurrentpositionpercent<br>
+sensor.2333_economizerliquidtemperaturesensor<br>
+sensor.320_primaryheatexchangerliquidtemperaturesensor<br>
+sensor.391_electronicexpansionvalvetwocurrentpositionpercent<br>
+sensor.2334_evaporatorvaportemperaturesensor<br>
+sensor.2569_compressorspeedrps<br>
+sensor.2346_compressorspeedpercent<br>
+sensor.2488_currentelectricalpowerconsumptionsystem<br>
+sensor.1772_compressoroiltemperaturesensor<br>
+sensor.324_compressoroutlettemperaturesensor<br>
+sensor.325_compressoroutletpressuresensor<br>
+sensor.322_compressorinletpressuresensor<br>
+sensor.321_compressorinlettemperaturesensor<br>
 
 # Demo - VX3 lesen - Demo 
 
