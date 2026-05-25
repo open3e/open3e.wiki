@@ -20,3 +20,4 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |@Cheriour|Vitocharge VX3 + E380CA|11kWp, 5kWh Battery|noch in Arbeit (Windows server mit PEAK CAN Bus + HomeAssistant auf HyperV)|
 |@FRMB6|Vitocharge VX3|9,6kWp, 10kWh Battery + 6,2 kWp|Virtuelle Ubuntu Maschine auf einem Mac mini an dem auch beide CAN Bus Module angeschlossen sind, weitere virtuelle Maschine für HA |
 |@ClemensElt|Vitocal 250-A|2 Heizkreise (1x HK, 1x FBH/Deckenheizung mit Kühlfunktion), 700l Kombipuffer mit Solarthermie + ext. 100l Kühlpuffer|RaspberryPi5 auf ext. CAN mit HomeassistantCore|
+|@pmoeller001|Vitocal 250-A|2 Heizkreise (1x HK, 1x FBH), WW-Pufferspeicher 600 l, Frischwasserstation|Raspberry PI 4B + Home Assistant|
