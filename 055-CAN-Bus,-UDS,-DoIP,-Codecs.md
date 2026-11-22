@@ -47,8 +47,7 @@ Zusätzlich dienen die datapoints Dateien dazu, die in einem Gerät vorhandenen 
 |EHCU|Electronic Heater Control Unit|Regelungselektronik Inneneinheit Vitocal|Vitocal Standalone: 0x6CF|
 |VCMU|Vapor Cycle Management Unit|Kältekreisregler Außeneinheit Vitocal|Vitocal Standalone: 0x68C|
 |HMI|Human Machine Interface|Bedienteil Inneneinheit Vitocal|Vitocal Standalone: 0x684|
-|BACKENDGATEWAY|TCU Gateway 1|Backend Verbindung Internet / Mobilfunk?|Vitocal Standalone: 0x6C5|
-|BACKENDGATEWAY|TCU Gateway 2|Backend Verbindung Internet / Mobilfunk?|Vitocal Standalone: 0x6CF|
+|BACKENDGATEWAY|TCU Gateway|Backend Verbindung Internet / Mobilfunk?|Vitocal Standalone: 0x6C5 und/oder 0x6C3 (je nach Anlage)|
 |EMCU / EMCUMASTER|Electric Main Control Unit|Hauptsteuergerät VitoCharge|Vitocharge Standalone: 0x680|
 |BMCU|Battery Management Control Unit|Batteriemanagement VitoCharge|Vitocharge Standalone: 0x68F|
 |HMI|Human Machine Interface|Bedienteil Inneneinheit VitoCharge|Vitocharge Standalone: 0x684|
