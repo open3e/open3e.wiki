@@ -36,10 +36,13 @@ Collect ist bekannt für Vitocal (HPMUMASTER, `0x693`, interner Bus) sowie Vitoc
 * **Bus-Guard** (seit 1.5.0): Der Adapter stellt seine Anfragen ein, solange ein anderes Gerät ein Steuergerät programmiert (Inbetriebnahme, Software-Update) – wichtig z. B. am internen Bus der Vitocal 200-A ie. Gleiche Funktion wie in open3e und open3e-esp32; Zustand in `info.busguard`.
 * **Datenpunktlisten** werden laufend mit open3e abgeglichen und mit jeder Adapterversion aktualisiert.
 
+<!-- BILD: Datenpunkte-Seite mit aufgeklappter Gerätekarte und Zeitplänen -->
 <img width="1474" height="639" alt="image" src="https://github.com/user-attachments/assets/360366da-185c-406e-ad06-8482ba3ade90" />
 
+<!-- BILD: Topologie-Dialog mit Anlagenprofil -->
 <img width="1133" height="1074" alt="image" src="https://github.com/user-attachments/assets/47064a02-894e-444f-b0fd-c36efec4fb8d" />
 
+<!-- BILD: Objektbaum mit json / raw / tree -->
 <img width="1307" height="768" alt="image" src="https://github.com/user-attachments/assets/4b02378d-565f-4b7a-9bb9-e6478f22e7e5" />
 
 ## Erste Schritte
