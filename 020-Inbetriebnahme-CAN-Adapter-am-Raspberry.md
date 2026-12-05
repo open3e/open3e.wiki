@@ -189,7 +189,7 @@ In der "Montage- und Serviceanleitung für die Fachkraft" (6216437 DE 11/2024) i
 
 ## Vitocal 200-S One Base
 
-Nach Angaben aus [Diskussion #422](https://github.com/open3e/open3e/discussions/422):
+Aus der "Montage- und Serviceanleitung" der Inneneinheit (Viessmann 6176424, Seite 55-56) und dem Verdrahtungsplan 6171680 (Blatt 1), nach Angaben aus [Diskussion #422](https://github.com/open3e/open3e/discussions/422):
 
 Der externe CAN-Bus liegt an der 6-poligen Anschlussbuchse links an der Unterseite der Inneneinheit. Intern führt die Buchse auf Stecker 91 der HPMU, wie bei der Vitocal 250-A.
 
@@ -200,9 +200,11 @@ CAN   Klemme
  H  - 3
 ```
 
+Bei Geräten mit integriertem Heizkreis liegt an den Klemmen 5 und 6 derselben Buchse der Fühler des externen Puffers. Der Stecker ist dann meist schon teilweise belegt, CAN L und CAN H werden mit dazu geklemmt.
+
 Der werkseitige Stecker 91 enthält bereits den Abschlusswiderstand von 120 Ω, die Wärmepumpe ist also ein Busende. Den zweiten Abschluss setzt der Adapter.
 
-Eine Masse ist an der Buchse nicht herausgeführt. Mit zwei Adern und einem galvanisch getrennten Adapter (INNO-Maker USB2CAN, ISO1050) läuft der Bus fehlerfrei. Die Fehlerzähler prüft man mit `ip -details -statistics link show can0`, siehe auch den Abschnitt zum E380.
+Die Anleitung (Seite 63-64) beschreibt den Abschlusswiderstand im werkseitigen Stecker 91 und sagt ausdrücklich: „CAN Ground (GND) nicht anschließen“. Mit zwei Adern und einem galvanisch getrennten Adapter (INNO-Maker USB2CAN, ISO1050) läuft der Bus fehlerfrei. Die Fehlerzähler prüft man mit `ip -details -statistics link show can0`, siehe auch den Abschnitt zum E380.
 
 Die Vitocal 200-S One Base antwortet am externen Bus auf UDS-Anfragen. Anders als die Vitocal 200-A ie ist der interne Bus also nicht nötig.
 

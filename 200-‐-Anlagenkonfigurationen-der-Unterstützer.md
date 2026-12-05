@@ -23,3 +23,4 @@ Wer will, darf hier gerne seine Anlagenkonfiguration eintragen. Im besten Fall k
 |@pmoeller001|Vitocal 250-A|2 Heizkreise (1x HK, 1x FBH), WW-Pufferspeicher 600 l mit Frischwasserstation|Raspberry PI 4B + Home Assistant|
 |@LowLevelExpert|Vitocal 222-S| 1 Kreis für Heizen und Kühlen via Wandflächen, ohne Puffer, integrierter WW-Speicher|Raspberry Pi 1B + Home Assistant|
 |@deNobbes|Vitocal 250-A10|1HK mit ext. Pumpen-Mischer Gruppe 850L Sailer WPS Schichtspeicher mit Sailer Frischwasserstation und Solar|Raspberry Pi4 - HomeAssistant
+|@joerg1090|Vitocal 200-S One Base (Split)|1 Heizkreis, 1.000-l-Schichtenspeicher, Warmwasser über Frischwasserstation am Speicher (kein WW-Kreis an der WP)|Raspberry Pi 4 mit INNO-Maker USB2CAN am externen CAN-Bus + Home Assistant (MQTT)|
