@@ -131,6 +131,8 @@ Datei speichern und beenden.
 
 Achtung: Die Zeile "RestartSec=100ms" kann unter bestimmten Umständen Probleme verursachen. Ein Hinweis liefert `systemctl status systemd-networkd` : "can0: Failed to set CAN interface configurations: Device doesn't support restart from Bus Off. Operation not supported".
 
+Achtung: Kein `ListenOnly=yes` eintragen, wenn der Adapter am Bus der einzige Partner des Geräts ist, z. B. am externen Bus einer Wärmepumpe ohne weitere Teilnehmer. Im listen-only-Modus quittiert der Adapter keine Botschaft. Das Gerät bekommt dann nie ein ACK und sendet denselben Frame ohne Ende erneut, in [Diskussion #422](https://github.com/open3e/open3e/discussions/422) etwa 3.000 Mal pro Sekunde. Im normalen Modus quittiert der Adapter nur und sendet selbst nichts, solange open3e keine Anfrage stellt. Siehe auch [Listen-only](https://github.com/open3e/open3e/wiki/037-Interner-CAN-Bus-%E2%80%90-Hinweise-und-Mitschnitte#listen-only-optional).
+
 Nun den Dienst neu starten um die Anpassungen zu übernehmen:
 
 ```
@@ -184,6 +186,25 @@ Aus der "Montage- und Serviceanleitung für die Fachkraft" (6169469 DE 10/2021)
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/0510532b-5ab5-426f-aa1d-20c6505b0cf9)
 
 In der "Montage- und Serviceanleitung für die Fachkraft" (6216437 DE 11/2024) ist bei Stecker 91 die Klemme 2 GND nicht mehr belegt.
+
+## Vitocal 200-S One Base
+
+Nach Angaben aus [Diskussion #422](https://github.com/open3e/open3e/discussions/422):
+
+Der externe CAN-Bus liegt an der 6-poligen Anschlussbuchse links an der Unterseite der Inneneinheit. Intern führt die Buchse auf Stecker 91 der HPMU, wie bei der Vitocal 250-A.
+
+```
+CAN   Klemme
+ L  - 1
+ –  - 2 (frei, keine Masse)
+ H  - 3
+```
+
+Der werkseitige Stecker 91 enthält bereits den Abschlusswiderstand von 120 Ω, die Wärmepumpe ist also ein Busende. Den zweiten Abschluss setzt der Adapter.
+
+Eine Masse ist an der Buchse nicht herausgeführt. Mit zwei Adern und einem galvanisch getrennten Adapter (INNO-Maker USB2CAN, ISO1050) läuft der Bus fehlerfrei. Die Fehlerzähler prüft man mit `ip -details -statistics link show can0`, siehe auch den Abschnitt zum E380.
+
+Die Vitocal 200-S One Base antwortet am externen Bus auf UDS-Anfragen. Anders als die Vitocal 200-A ie ist der interne Bus also nicht nötig.
 
 # CAN Bus - Aufbau, Terminierung
 
