@@ -7,7 +7,8 @@ Der ioBroker-Adapter **e3oncan** bindet Viessmann-Geräte der E3-Serie (z. B. Vi
 * Stand dieses Artikels: Version 1.5.0 (Dezember 2026)
 
 <!-- BILD: Übersicht, z. B. Instanz mit Schaltfläche "Datenpunkte" oder Datenpunkte-Seite -->
-<img width="589" height="53" alt="image" src="https://github.com/user-attachments/assets/65aaf12f-3fd0-471e-b79f-d3ba2c6cd9de" />
+<img width="600" height="50" alt="image" src="https://github.com/user-attachments/assets/523016a4-ab2e-46c4-b6cc-df78e71b79b3" />
+
 
 ## Zwei Betriebsarten, kombinierbar
 
