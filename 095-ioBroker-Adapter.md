@@ -41,6 +41,9 @@ Collect ist bekannt für Vitocal (HPMUMASTER, `0x693`, interner Bus) sowie Vitoc
 <!-- BILD: Datenpunkte-Seite mit aufgeklappter Gerätekarte und Zeitplänen -->
 <img width="1474" height="639" alt="image" src="https://github.com/user-attachments/assets/360366da-185c-406e-ad06-8482ba3ade90" />
 
+<!-- BILD: tab.html -->
+<img width="1401" height="358" alt="image" src="https://github.com/user-attachments/assets/cb5e3af6-6ec5-4d67-9906-b93c94b5d856" />
+
 <!-- BILD: Topologie-Dialog mit Anlagenprofil -->
 <img width="1133" height="1074" alt="image" src="https://github.com/user-attachments/assets/47064a02-894e-444f-b0fd-c36efec4fb8d" />
 
