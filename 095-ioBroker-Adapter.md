@@ -1,61 +1,67 @@
-# Adapter für ioBroker führt "collect" und UDSonCAN zusammen
+# ioBroker-Adapter e3oncan
 
-Für ioBroker steht der Adapter **e3oncan** zur Verfügung. Er kann open3e ersetzen, eine Installation von open3e ist also **keine Voraussetzung** zur Nutzung des Adapters.
+Der ioBroker-Adapter **e3oncan** bindet Viessmann-Geräte der E3-Serie (z. B. Vitocal 250, Vitocal 200-A ie, Vitodens, Vitocharge VX3, Vitoair) direkt in ioBroker ein. Er baut auf open3e auf, braucht aber **keine Installation von open3e**: Konfiguration über Dialoge, Daten direkt im Objektbaum, kein MQTT nötig.
 
-![image](https://github.com/user-attachments/assets/19605789-984d-4532-8542-ce84f78e985a)
+* Adapter und vollständige Dokumentation: [github.com/MyHomeMyData/ioBroker.e3oncan](https://github.com/MyHomeMyData/ioBroker.e3oncan) ([deutsches README](https://github.com/MyHomeMyData/ioBroker.e3oncan/blob/main/README.de.md))
+* Installation: im Admin unter **Adapter** nach „e3oncan“ suchen (Stable- oder Beta-Repository).
+* Stand dieses Artikels: Version 1.5.0 (Dezember 2026)
 
-Features
-* Lauschen auf dem internen und externen Bus (incl. Energy Meter E380).
-* Lesen und Dekodieren aller Datenpunkte der gemeinsamen Datenpunkliste. Device spezifische Datenpunkte werden per RawCodec verarbeitet.
-* **Schreiben aller für Datenpunkte**, die auf einer editierbaren White-List stehen. Auch komplexe Datenpunkte können geschrieben werden, z.B. kann nur die Anfangszeit für die Zirkulationspumpe eines bestimmten Zeitraumes geändert werden.
-* Scan der Devices bei der ersten Einrichtung des Adapters.
-* Optional Festlegen des Gerätenamens für den Objektbaum.
-* Datenpunkt-Scan aller erkannten Devices (entspricht Depict-Funktion von open3E).
-* Auflisten und filtern der gerätespezifischen Datenpunkte.
-* Die Daten aus beiden Quellen (collect und UDS) werden pro Device in **einem** Objektbaum gesammelt.
-* Für jeden Datenpunkt stehen die Formate json, raw und tree parallel zur Verfügung.
-* Individuelle Definition und Konfiguration zur einmaligen oder regelmäßigen Abfrage von Datenpunktlisten.
+<!-- BILD: Übersicht, z. B. Instanz mit Schaltfläche "Datenpunkte" oder Datenpunkte-Seite -->
 
-Installation und Aktualisierung erfolgt über das übliche Installationsverfahren von ioBroker - im Adapter-Tab nach "e3oncan" suchen. **Bitte während der Konfiguration open3e stoppen**, falls das läuft.
+## Zwei Betriebsarten, kombinierbar
 
-Den Adapter incl. README findet man auch [hier](https://github.com/MyHomeMyData/ioBroker.e3oncan).
+| Modus | Was passiert |
+|---|---|
+| **Collect** | Hört passiv auf dem CAN-Bus mit, was die Geräte untereinander austauschen. Sendet nichts. Werte in Echtzeit, ideal für Energiefluss, Leistungen, Temperaturen. |
+| **UDSonCAN** | Liest und schreibt Datenpunkte aktiv per UDS – wie open3e. Nötig für Sollwerte, Zeitprogramme und alles, was nicht spontan gesendet wird. |
 
-## 11.08.2024: Adapter ist im Stable-Repository verfügbar.
-* Aktuelle Version ist 0.9.1 mit Datenpunktlisten vom 5. Mai 2024.
-* Im Beta-Repository sind jeweils die neuesten Datenpunktlisten verfügbar. Derzeit Version 0.9.4 mit Datenpunktlisten vom 08. August 2024.
-* Hinweis: Wurde an einem der Viessmann-Geräte ein SW-Update durchgeführt, ist ein erneuter Scan der Datenpunkte (im Tab "Liste der Datenpunkte") sinnvoll. Möglichst vorher den Adapter auf die neueste Version aktualisieren.
+Collect ist bekannt für Vitocal (HPMUMASTER, `0x693`, interner Bus) sowie Vitocharge VX3 und Vitoair (EMCUMASTER, `0x451`). Beide Modi laufen gleichzeitig; alle Daten landen pro Gerät in **einem** Objektbaum.
 
-## 13.03.2024: Neue Version V0.7.0 verfügbar
-* Zusätzliche Datenpunkte werden dekodiert, z.B. "1342 GasConsumptionCentralHeatingMonthMatrix"
-* Numerische Werte werden nun im Objektbaum "tree" mit Datentyp Zahl statt Zeichenkette gespeichert. Das erleichtert die Nutzung in Skripten, Visualisierungen usw.
-* Bitte beachten: Der erste Adapterstart nach dem Update kann mehr als 30 Sekunden dauern
+## Anbindung an den CAN-Bus
 
-## Ein paar Screenshots:
+* **Lokaler CAN-Adapter** (USB-to-CAN, CAN-HAT) am ioBroker-Rechner, unter Linux z. B. als `can0`. Einrichtung siehe [020 Inbetriebnahme CAN-Adapter am Raspberry](020-Inbetriebnahme-CAN-Adapter-am-Raspberry). Externer und interner CAN-Bus können gleichzeitig genutzt werden.
+* **open3e-esp32-Gateway** (seit 1.2.0): Ein ESP32 mit CAN-Transceiver hängt am Bus, ioBroker spricht mit ihm per WLAN/LAN – REST-API für UDS, MQTT für die mitgehörten Frames. Kein CAN-Adapter am ioBroker-Rechner nötig. Firmware: [open3e-esp32](https://github.com/boonkerz/open3e-esp32).
 
-## Geräteliste
-![e3oncan_devlist](https://github.com/open3e/open3e/assets/144950531/d86b6365-962a-449e-beed-8b719e70d93c)
+![Gateway-Anbindung](https://raw.githubusercontent.com/MyHomeMyData/ioBroker.e3oncan/main/docs/gateway_diagram.png)
 
-## Konfiguration der gewünschten Daten
-![e3oncan_extcan_scheds](https://github.com/open3e/open3e/assets/144950531/2a6bb97d-f3f1-4557-b629-4ee447552c73)
+## Funktionen
 
-## Objektbaum
-![e3oncan_object_tree](https://github.com/open3e/open3e/assets/144950531/35bfc310-0e03-4b8f-8b0e-b47c5b971f2b)
+* **Gerätescan:** findet alle E3-Geräte am Bus und die Energiezähler **E380** und **E3100CB**; Gerätenamen für den Objektbaum frei wählbar.
+* **Datenpunktscan** (entspricht *depict* von open3e): ermittelt, welche Datenpunkte jedes Gerät hat, inkl. gerätespezifischer Varianten. Dauert einige Minuten.
+* **Lesen:** pro Datenpunkt einmalig beim Start und/oder zyklisch; jederzeit auf Abruf über `cmnd.udsReadByDid`, z. B. `[3350, 3351]`.
+* **Schreiben:** State-Wert ändern und **ohne „Bestätigt“** speichern – fertig. Der Adapter schreibt, liest nach ca. 2,5 s zurück und bestätigt den Wert. Auch einzelne Felder komplexer Datenpunkte (z. B. eine Schaltzeit im Zeitprogramm) lassen sich ändern. Erlaubt sind die Datenpunkte der Whitelist `info.udsDidsWritable` (erweiterbar); auf dem internen Bus wird bei Bedarf Service 0x77 genutzt.
+* **Drei Formate pro Datenpunkt:** `json`, `raw` und `tree` (einzelne Werte als Zahl, direkt für Skripte und Visualisierung).
+* **Datenpunkte-Seite** (Schaltfläche **Datenpunkte** an der Instanz): alle Geräte und Zähler als Karten, Suche nach Name oder ID, Leseintervalle und Collect je Gerät einstellen.
+* **Anlagenprofil und Bus-Topologie** (seit 1.4.0): Nach dem Datenpunktscan zeigt die Schaltfläche **Topology** Wärmeerzeuger, Steuergeräte, Kältekreis/Kessel, Fühler, Warmwasser, Puffer, Heizkreise, Stromspeicher usw. Auch als JSON (`info.plantProfile`) und als HTML für vis/jarvis (`info.topologyHtml`).
+* **Bus-Guard** (seit 1.5.0): Der Adapter stellt seine Anfragen ein, solange ein anderes Gerät ein Steuergerät programmiert (Inbetriebnahme, Software-Update) – wichtig z. B. am internen Bus der Vitocal 200-A ie. Gleiche Funktion wie in open3e und open3e-esp32; Zustand in `info.busguard`.
+* **Datenpunktlisten** werden laufend mit open3e abgeglichen und mit jeder Adapterversion aktualisiert.
 
-## Kleine Demo: Zeiträume für Zirkulationspumpe ändern
-Hier wird im Adapter der json Datenpunkt 727 der Vitocal (DomesticHotWaterCirculationTimeScheduleTuesday) geändert. Zeitraum am Vormittag wird verschoben, Zeitraum am Nachmittag hinzugefügt. Dann passiert nach dem Speichern des Datenpunktes (mehr muss man nicht machen!) in der ViCare-App folgendes:
+<img width="1474" height="639" alt="image" src="https://github.com/user-attachments/assets/360366da-185c-406e-ad06-8482ba3ade90" />
+
+<img width="1133" height="1074" alt="image" src="https://github.com/user-attachments/assets/47064a02-894e-444f-b0fd-c36efec4fb8d" />
+
+<img width="1307" height="768" alt="image" src="https://github.com/user-attachments/assets/4b02378d-565f-4b7a-9bb9-e6478f22e7e5" />
+
+## Erste Schritte
+
+1. Adapter installieren, Instanz öffnen.
+2. Tab **CAN Adapter**: lokalen CAN-Adapter oder das open3e-esp32-Gateway eintragen, speichern.
+3. Tab **Liste der UDS-Geräte**: Geräte scannen.
+4. Tab **Liste der Datenpunkte**: Datenpunkte scannen.
+5. Seite **Datenpunkte**: Leseintervalle festlegen, Collect einschalten, speichern.
+
+> **Wichtig:** UDS-Zugriffe von e3oncan und open3e auf **dieselben Geräte gleichzeitig** stören sich gegenseitig. Nur Collect in e3oncan verträgt sich problemlos mit open3e. Während der Ersteinrichtung open3e bitte stoppen.
+
+> Nach einem SW-Update an einem Viessmann-Gerät oder einem Update des Adapters lohnt sich ein erneuter Datenpunktscan.
+
+## Kleine Demo: Zeiträume der Zirkulationspumpe ändern
+
+Im Adapter wird der json-Datenpunkt 727 der Vitocal (`DomesticHotWaterCirculationTimeScheduleTuesday`) geändert: Zeitraum am Vormittag verschoben, Zeitraum am Nachmittag hinzugefügt. Nach dem Speichern des Datenpunkts – mehr ist nicht zu tun – sieht das in der ViCare-App so aus:
 
 https://github.com/open3e/open3e/assets/144950531/82f86ca1-1fbc-4cf2-84cb-0980f73e8509
 
-# Anleitung zur Installation aus dem Beta-Repository
+## Fragen und Austausch
 
-* Die neueste Version des Adapters kann über das Beta-Repository von ioBroker installiert werden. Normalerweise ist das Stable-Repository ausgewählt, dann muss einmalig auf das Beta-Repo umgestellt werden:
-   * Dazu klickt man auf den Schraubenschlüssel für die Basiseinstellungen (1)
-   * In den Einstellungen den Tab "Repositories" auswählen (2) und das Häkchen auf "beta" ändern (3). Nach dem Klick auf "Speichern und Schließen" sollte der Adapter auftauchen (5). Sollte das nicht passieren, mit (4) aktualisieren.
-
-![Ashampoo_Snap_2024 01 30_18h16m9s_001_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/30200a0f-ee9b-49ad-bd27-98e5d0f1d693)
-
-
-![Ashampoo_Snap_2024 01 30_18h17m22s_002_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/1d4cc6bd-305f-45f0-a108-17cc6c035636)
-
-
-![Ashampoo_Snap_2024 01 30_18h18m53s_003_adapters - raspi � Mozilla Firefox](https://github.com/open3e/open3e/assets/144950531/4f5a4544-2501-4848-898a-daf145255625)
+* Fehler und Wünsche: [Issues](https://github.com/MyHomeMyData/ioBroker.e3oncan/issues)
+* Fragen, Anlagen, Anwendungsbeispiele: [Discussions](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions), z. B. [Gerätetopologie](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/34) und [Anwendungsfälle](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/35)
+* Nur mithören, ohne ioBroker, Ausgabe per MQTT: [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) (Python)
