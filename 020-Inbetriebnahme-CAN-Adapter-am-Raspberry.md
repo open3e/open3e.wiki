@@ -208,6 +208,14 @@ Die Anleitung (Seite 63-64) beschreibt den Abschlusswiderstand im werkseitigen S
 
 Die Vitocal 200-S One Base antwortet am externen Bus auf UDS-Anfragen. Anders als die Vitocal 200-A ie ist der interne Bus also nicht nötig.
 
+Fotos von Joerg ([Diskussion #422](https://github.com/open3e/open3e/discussions/422#discussioncomment-20177793)), aufgenommen vor dem Verkabeln. Die Buchse sitzt links unten, Klemme 1 ist markiert. An den Klemmen 5 und 6 ist der Fühler schon angeschlossen:
+
+<img width="600" alt="Vitocal 200-S One Base, CAN-Buchse" src="https://github.com/user-attachments/assets/1642ac8f-e566-4b11-bf38-b217935b3a54" />
+
+Das Anschlussschild (6173927) zeigt die Belegung der Buchse: 1 CAN L, 3 CAN H, 5/6 NTC 10 kΩ, 2 und 4 frei:
+
+<img width="600" alt="Vitocal 200-S One Base, Anschlussschild" src="https://github.com/user-attachments/assets/840d194d-e7f8-4f37-a109-9f083134cf7f" />
+
 # CAN Bus - Aufbau, Terminierung
 
 Ein CAN Bus soll gewöhnlich in Form eines linienförmigen Hauptstranges aufgebaut werden und an jedem der zwei Enden mit je genau einem Widerstand a 120 (121) Ohm zwischen CAN_HI und CAN_LO beschaltet sein. 
