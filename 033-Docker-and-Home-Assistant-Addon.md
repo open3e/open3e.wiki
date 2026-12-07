@@ -28,6 +28,16 @@ services:
        max-size: "10m"
 ```
 
+**Bus guard (from open3e 0.8.0):** open3e processes share a hold of the bus guard via a status file in `/tmp`. Containers do not share `/tmp`. If open3e runs in more than one container on the same CAN interface (e.g. `fleckem/open3e` and `fleckem/open3e-depict`), set the environment variable `OPEN3E_BUSGUARD_DIR` in all of them to a mounted folder, e.g. `/open3e`:
+
+```
+    environment:
+      - OPEN3E_BUSGUARD_DIR=/open3e
+      - TZ=Europe/Berlin
+```
+
+If you change the hold with `--guard-hold`, use the same value in all containers: the status file holds the time of the last critical frame, each process applies its own hold. `TZ` is optional: without it, messages of the guard show times in UTC.
+
 Before running the container images you should follow the best practices to persistently map the CAN adapter: [USB udev](https://github.com/open3e/open3e/blob/master/bestPractices/USB%20Adapter%20and%20udev.md)
 
 Currently I am building these images myself and pushing them to my personal [Docker Hub](https://hub.docker.com/u/fleckem). I try to update as soon as a new merge to master happens, but cannot 

@@ -230,6 +230,26 @@ Der 'Main Topic' (`"0x680": { ...`) ist per Default die Adresse der ECU. Er kann
 Den Namen der dpList kann man auch sprechend gestalten, das muss dann aber in der json Datei wie mit der Overlay Liste gleichermassen geschehen.
 
 
+## Bus-Guard
+Der Bus-Guard beobachtet den CAN-Bus und hält open3e an, solange ein anderer Teilnehmer ein Steuergerät programmiert. Details auf der Seite [Interner CAN-Bus](037-Interner-CAN-Bus-‐-Hinweise-und-Mitschnitte#bus-guard-ab-version-080). Die Optionen gibt es ab Version 0.8.0.
+
+### --busguard on|off
+Schaltet den Bus-Guard ein (Standard) oder aus. Gilt auch für `open3e_depictSystem`, `open3e_depictSysDev` und `open3e_topology`. Bei DoIP gibt es keinen Bus-Guard.
+
+### --guard-hold MIN
+Minuten ohne Senden nach dem letzten kritischen Frame, Standard 10. Gilt auch für `open3e_depictSystem` und `open3e_depictSysDev`.
+
+### --guard-dir DIR
+Verzeichnis der Statusdatei, über die sich open3e-Prozesse eine Sperre teilen. Standard ist der Wert der Umgebungsvariable `OPEN3E_BUSGUARD_DIR`, sonst `/tmp`. Gilt für alle Tools.
+
+### --guard-release
+Hebt eine laufende Sperre auf, z. B. wenn die Inbetriebnahme abgeschlossen ist. Ein neuer kritischer Frame startet die nächste Sperre.
+
+`open3e --guard-release`
+
+### --guard-observe S
+Nur `open3e_depictSystem` (Standard 10 s), `open3e_depictSysDev` (10 s) und `open3e_topology` (2 s): Sekunden, die der Bus vor dem ersten Senden beobachtet wird.
+
 ## Kommandozeilen-Parameter in Datei 
 ### @argsfile
 
