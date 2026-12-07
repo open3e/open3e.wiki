@@ -127,6 +127,15 @@ Erzeugt nur ein Blatt mit dem JSON-formatierten Inhalt des gesamten DIDs. z.B.
 open3e/688_376_MassFlowSensor =  {"Actual": 16.5, "Minimum": 0, "Maximum": 153.1, "Average": 15.4, "Error": 0}
 ```
 
+### -J | --jsonout
+
+Gibt die Ergebnisse eines Lesedurchgangs (`-r`) als eine JSON-Liste auf stdout aus, ein Eintrag pro Datenpunkt. Das ist praktisch für Skripte, z. B. mit `jq`. Mit `-t` kommt pro Durchgang eine Zeile (JSON Lines). Gilt nur für die Ausgabe auf dem Terminal, mit `-m` gehen die Werte wie gewohnt an den MQTT-Broker. z.B.
+```
+open3e -c can0 -r 268,269 -J
+[{"ecu": "0x680", "did": 268, "id": "FlowTemperatureSensor", "value": {"Actual": 39.6, "Minimum": 19.3, "Maximum": 63.4, "Average": 38.2, "SensorStatus": {"ID": 0, "Text": "no_error"}}}, {"ecu": "0x680", "did": 269, "id": "ERR/0x680.269", "value": "Device rejected this read access. ..."}]
+```
+Ein fehlgeschlagener Lesezugriff ist ebenfalls ein Eintrag, mit `"id": "ERR/<ecu>.<did>"` und dem Fehlertext als Wert. Hinweise (z. B. fehlende `devices.json`) gehen nach stderr, stdout enthält also nur JSON. Verfügbar ab Version 0.8.0.
+
 ### -v | --verbose
 
 Erweitert die Ausgabe auf dem Terminal, verändert aber nicht den an den MQTT-Broker gesendeten Inhalt. 
