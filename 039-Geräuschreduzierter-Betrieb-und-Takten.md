@@ -42,8 +42,14 @@ Das ist noch offen. Bisher bekannt:
 | Quelle | Anlage | Beobachtung |
 |---|---|---|
 | guschc, [#216](https://github.com/open3e/open3e/discussions/216#discussioncomment-20321808) | Vitocal 250-A, 13 kW | 0 bis 5 °C: mit Modus ca. 2,2 kW Strom und COP 3, ohne ca. 4,5 kW und COP 2,5 |
+| guschc, [#216](https://github.com/open3e/open3e/discussions/216#discussioncomment-20341418) | Vitocal 250-A, 13 kW | direkter Vergleich bei ca. 2 °C: COP mit Modus ca. 4,2, nach dem Ausschalten in etwa 15 Minuten auf ca. 2,8 gefallen, nach dem Einschalten wieder auf ca. 3,4 gestiegen |
 | Steph-74, [#216](https://github.com/open3e/open3e/discussions/216#discussioncomment-20334801) | Vitocal 150-A, 6 kW | kein direkter Einfluss erkennbar |
 | MIB92, Viessmann-Forum | Vitocal 250-A, 16 kW | bei 0 °C „sogar noch effizienter“ |
+
+Ob der Modus den COP verbessert, hängt nach der Erklärung von guschc vom Wärmebedarf ab:
+
+- **Reicht die begrenzte Leistung aus**, weil die Anlage ohnehin nicht höher drehen würde, ändert sich nichts.
+- **Würde sie ohne den Modus höher drehen**, steigt dabei die Vorlauftemperatur, und der COP sinkt. Dann ist der Betrieb mit Begrenzung effizienter. Das Haus bekommt aber auch weniger Wärme.
 
 Dass weniger Leistung oft effizienter ist, ist bei Inverter-Wärmepumpen bekannt: Sie erreichen unter Teillast in der Regel eine höhere Effizienz [2]. Es gibt aber eine Grenze. Bei sehr geringer Teillast bricht die Effizienz im Feld häufig ein [3].
 
