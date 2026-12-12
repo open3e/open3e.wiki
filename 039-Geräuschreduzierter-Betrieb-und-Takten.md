@@ -57,9 +57,26 @@ Alle Zahlen oben stammen aus der Regelung der Wärmepumpe oder sind einzelne Beo
 
 ## Schalten mit open3e
 
-**Voraussetzung:** Der Modus muss für den Betreiber freigegeben sein (Feld `Release` = 1). Fehlt er in der App oder am Gerät, muss ihn der Fachbetrieb freigeben. Außerdem vorher in der App ein Zeitprogramm für den geräuschreduzierten Betrieb anlegen. guschc verwendet täglich 0 bis 24 Uhr „leicht reduziert“ und schaltet dann nur noch ein und aus.
+Der Modus arbeitet immer mit einem **Zeitprogramm**. DID 2540 hat drei Felder:
 
-Einschalten (leicht reduziert):
+| Feld | Bedeutung |
+|---|---|
+| `Release` | Freigabe des Modus: 0 = gesperrt, 1 = für den Betreiber freigegeben, 2 = nur für den Fachbetrieb |
+| `Enabled` | Zeitprogramm aus (0) oder ein (1) |
+| `Level` | Stufe der gerade laufenden Zeitphase: 0 = keine, 1 = leicht reduziert, 2 = maximal. Das setzt die Anlage selbst. |
+
+**Schritt 1: Zeitprogramm anlegen**, am einfachsten in der ViCare App oder am Gerät unter „Erweitertes Menü“ → „Geräuschreduzierter Betrieb“ → „Zeitprogramm“. Dort wird auch die Stufe gewählt. Soll open3e allein bestimmen, wann der Modus läuft, für jeden Tag 0 bis 24 Uhr einstellen. Die Zeitprogramme stehen in den DIDs 1439 (Montag) bis 1445 (Sonntag).
+
+**Schritt 2: Aktuellen Zustand lesen und notieren**
+```
+open3e -c can0 -r 2540,1439,1440,1441,1442,1443,1444,1445 -v
+```
+
+> **Achtung:** Steht `Release` auf 0, ist der Modus gesperrt. Die folgenden Befehle schreiben `Release` = 1 und **geben ihn damit frei**. Das ist eigentlich eine Einstellung des Fachbetriebs (Parameter 2540.0 [4]). Bitte nur ändern, wenn klar ist, warum der Modus gesperrt ist.
+
+**Schritt 3: Schalten**
+
+Einschalten:
 ```
 open3e -c can0 -j -w 2540='{"Release":1,"Enabled":1,"Unknown_2_4":"000000","Level":1}'
 ```
@@ -72,7 +89,9 @@ open3e -c can0 -j -w 2540='{"Release":1,"Enabled":0,"Unknown_2_4":"000000","Leve
 {"mode":"write", "data":[[2540,{"Release":1,"Enabled":1,"Unknown_2_4":"000000","Level":1}]]}
 ```
 
-`Enabled` und `Level` immer zusammen schreiben: 0/0 = aus, 1/1 = leicht reduziert, 1/2 = maximal. Andere Kombinationen ignoriert das Gerät **ohne Fehlermeldung**. Zur Kontrolle 2540 danach zurücklesen. `Release` unverändert lassen.
+Nach dem Einschalten zeigt `Level` nur dann 1 oder 2, wenn gerade eine Zeitphase läuft. Sonst steht dort 0, und der Modus wartet auf die nächste Zeitphase. Bei einer Vitocal 250-A wechselte `Level` pünktlich zum Beginn der Zeitphase auf 1.
+
+Immer alle Felder zusammen schreiben. Nur `Enabled` zu schreiben, hatte bei einem Anwender keine Wirkung, und es gab **keine Fehlermeldung**. Deshalb 2540 nach dem Schreiben zurücklesen.
 
 Für eine Automatik nur bei einer Änderung schreiben, nicht zyklisch, und einen Abstand zwischen Ein- und Ausschalttemperatur vorsehen, z. B. ein über +3 °C und aus unter 0 °C.
 
