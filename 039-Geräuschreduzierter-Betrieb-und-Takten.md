@@ -4,7 +4,7 @@
 
 Der geräuschreduzierte Betrieb der Vitocal-Wärmepumpen soll die Außeneinheit leiser machen, z. B. nachts. Mehrere Anwender nutzen ihn auch aus einem anderen Grund: Ihre Anlage **taktet damit deutlich weniger**, vor allem in der Übergangszeit.
 
-Mit open3e lässt sich der Modus schalten (ab Version 0.8.2, bis zum Release im [develop-Zweig](https://github.com/open3e/open3e/tree/develop)), z. B. abhängig von der Außentemperatur aus Home Assistant oder ioBroker.
+Mit open3e lässt sich der Modus schalten (ab Version [0.8.2](https://github.com/open3e/open3e/releases/tag/v0.8.2)), z. B. abhängig von der Außentemperatur aus Home Assistant oder ioBroker.
 
 **Das Wichtigste in Kürze**
 
