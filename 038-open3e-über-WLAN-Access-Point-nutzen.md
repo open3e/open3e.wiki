@@ -1,3 +1,9 @@
+> **Gut zu wissen:**
+> - **Die Viessmann-Cloud ist getrennt, solange der Access Point eingeschaltet ist**, auch wenn das Gerät zusätzlich per LAN angeschlossen ist. Der Access Point eignet sich daher für gelegentliche Zugriffe. Für den Dauerbetrieb, z.B. mit Home Assistant oder evcc, ist der [CAN-Bus](020-Inbetriebnahme-CAN-Adapter-am-Raspberry) der richtige Weg, dabei bleibt die Cloud-Verbindung erhalten.
+> - **Über LAN funktioniert DoIP nach bisherigem Stand nicht**, das Gerät lehnt die Verbindung ab ("Connection refused").
+>
+> Beides wurde an einer Vitocal 250-A getestet, siehe [Issue #389](https://github.com/open3e/open3e/issues/389). Bei anderen Geräten kann es abweichen.
+
 Vorbereitung
  
 Auf dem Rechner, der per WLAN mit dem Viessmann Access Point verbunden werden soll, muss 
