@@ -63,6 +63,11 @@ Steht der CAN-Adapter als `can0` zu Verfügung (ansonsten per Option `-c` überg
 ```
 open3e -r 256 -v
 ```
+Bei einem Adapter mit slcan-Firmware (ab Version 0.9.0) gibt man stattdessen die serielle Schnittstelle an. Dafür muss zusätzlich `pyserial` installiert sein, siehe [hier](https://github.com/open3e/open3e/wiki/020-Inbetriebnahme-CAN-Adapter-am-Raspberry#adapter-mit-slcan-firmware):
+```
+pip install pyserial
+open3e -c /dev/ttyACM0 -r 256 -v
+```
 Eine ausführliche Beschreibung der Befehle und Parameter gibt es [hier](https://github.com/open3e/open3e/wiki/032-Command-Line-Arguments).
 
 Um das volle Potenzial von Open3E zu nutzen, sollte aber zunächst ein Scan des Systems durchgeführt werden.

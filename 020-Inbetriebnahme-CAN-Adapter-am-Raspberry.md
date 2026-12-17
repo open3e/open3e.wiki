@@ -28,13 +28,39 @@ Noch zu prüfen, aber es scheint ein 3D-Druck Gehäuse zu geben:
 
 ## Weitere CAN-Adapter
 
-Achtung! open3e ist auf SocketCAN ausgerichtet. Adapter wie z.B. der CANable haben per default meist SLCAN Firmware (CAN over serial link), das funktioniert dann nicht. CANable mit Candlelight Firmware hingegen sollte gehen. 
+Adapter wie der CANable gibt es mit zwei Arten von Firmware:
+* **Candlelight:** Der Adapter erscheint unter Linux als `can0` und wird wie unten beschrieben eingerichtet.
+* **slcan** (CAN over serial link), beim CANable oft ab Werk: Der Adapter erscheint als serielle Schnittstelle, z. B. `/dev/ttyACM0`. open3e kann ihn ab Version 0.9.0 direkt nutzen, siehe [Adapter mit slcan-Firmware](#adapter-mit-slcan-firmware). Ältere Versionen brauchen Candlelight.
+
+Wer die Wahl hat, nimmt unter Linux besser Candlelight: `can0` können mehrere Programme gleichzeitig nutzen, einen slcan-Adapter nur ein Programm.
 
 Ein weiterer USB-CAN-Adapter ohne Serielle Schnittstelle und mit ~20€ relativ günstig. Die CAN-Leitung wird direkt am Adapter angeschlossen. Funktioniert mit Open3e und Vitocal 250. Der ist allerdings ohne galvanische Trennung.
 
 [DSD TECH USB zu CAN Bus Adapter basierend auf Open Hardware Canable](https://www.amazon.de/dp/B0BQ5G3KLR)
 
 ![grafik](https://github.com/user-attachments/assets/a8ca6810-10ba-4fa3-a463-5f33728634af)
+
+## Adapter mit slcan-Firmware
+Ab Version 0.9.0 arbeitet open3e direkt mit der seriellen Schnittstelle des Adapters. `can0` muss dafür nicht eingerichtet werden, die Abschnitte zum CAN Interface weiter unten entfallen. Die Bitrate (250 kbit/s) stellt open3e selbst ein. Das funktioniert auch unter macOS und BSD. Windows ist vorgesehen, aber noch nicht getestet.
+
+1. In der virtuellen Umgebung von open3e das Paket `pyserial` installieren:
+   ```
+   pip install pyserial
+   ```
+2. Schnittstelle suchen:
+   ```
+   ls -l /dev/serial/by-id/
+   ```
+   Der Name unter `/dev/serial/by-id/` bleibt immer gleich, `/dev/ttyACM0` kann sich mit mehreren USB-Geräten ändern. Unter Windows steht der COM-Port im Geräte-Manager.
+3. Testen:
+   ```
+   open3e -c /dev/ttyACM0 -r 268 -v
+   ```
+
+**Gut zu wissen:**
+* **Nur ein open3e-Prozess pro Adapter:** Ein zweiter bricht mit „in use by another process“ ab. Läuft open3e schon als Listener, schickt man weitere Anfragen per MQTT an ihn.
+* **„Permission denied“:** Der Benutzer muss in der Gruppe `dialout` sein: `sudo usermod -aG dialout $USER`, danach neu anmelden.
+* **Adapter ist belegt, obwohl open3e nicht läuft:** Andere Programme wie `slcand` dürfen den Adapter nicht gleichzeitig nutzen.
 
 # CAN Interface auf Funktion prüfen
 Der CAN Adapter sollte vom System automatisch erkannt werden mit `ls usb` können angeschlossene USB Geräte angezeigt werden. Ist dies der Fall sollte als weiters Interface _can0_ zur Verfügung stehen.

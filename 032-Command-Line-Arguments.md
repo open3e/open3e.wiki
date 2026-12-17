@@ -9,12 +9,25 @@ Bei Benutzung eines CAN Adapters wird hier der Name des CAN Device angegeben, so
 
 Seit neuestem ist 'can0' als Default programmiert, man kann es also komplett weg lassen, wenn man den Interface-Kanal 'can0' verwendet. 
 
+Ab Version 0.9.0 sind weitere Angaben möglich:
+
+| Angabe | Bedeutung |
+|---|---|
+| `-c can0` | SocketCAN, wie bisher |
+| `-c /dev/ttyACM0` | Adapter mit slcan-Firmware unter Linux, macOS oder BSD |
+| `-c COM3` | Adapter mit slcan-Firmware unter Windows (noch nicht getestet) |
+| `-c gs_usb:0` | anderes [python-can Interface](https://python-can.readthedocs.io/en/stable/interfaces.html), allgemein `interface:channel` |
+
+Für slcan wird das Paket `pyserial` benötigt, und nur ein open3e-Prozess kann den Adapter nutzen. Einrichtung siehe [Adapter mit slcan-Firmware](020-Inbetriebnahme-CAN-Adapter-am-Raspberry#adapter-mit-slcan-firmware).
+
 ### -d | --doip
 Dieses Argument muss angegeben werden, wenn statt eines CAN Adapters eine Verbindung per Access Point Modus des E3 Gerätes hergestellt werden soll. In diesem Fall ist die entsprechende IP Adresse anzugeben, also bsw.
 
 `-d 192.168.12.34`
 
 Diese Option überschreibt die Angabe eines CAN Interfaces, wenn `-d` angegeben wurde, wird auf jeden Fall versucht, eine DoIP Verbindug herzustellen.
+
+Das Gerät bedient nur eine DoIP-Verbindung gleichzeitig. Es darf also immer nur ein open3e-Prozess per DoIP darauf zugreifen. Bis Version 0.8.2 kam es deshalb mit einer `devices.json` zu Timeouts und „Broken pipe“ ([Issue #338](https://github.com/open3e/open3e/issues/338)), ab 0.9.0 teilen sich alle Steuergeräte eine Verbindung.
 
 ## Lesen & Schreiben per Kommandozeile
 ### -r | --read

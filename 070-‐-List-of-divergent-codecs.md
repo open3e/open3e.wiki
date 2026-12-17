@@ -1,6 +1,8 @@
 # Here we collect codecs different from the standard codecs in Open3Edatapoints.py
 if in your Open3Edatapoints_6xy.py some RawCodec appears, look here for one matching DID and data length. 
 
+**Note:** Since release 0.6.0, codecs for different data lengths are collected in [Open3EdatapointsVariants.py](https://github.com/open3e/open3e/blob/master/src/open3e/Open3EdatapointsVariants.py). `open3e_depictSystem` selects the matching variant automatically, refer to [page 035](035-Open3Edatapoints-‐-die-Zusammenhänge) (in German). So run `open3e_depictSystem` with a current version first. This page is still useful for codecs not yet included there, and for data points with the same length but different content.
+
 ## Vitocal 250-A
 ```
         2334 : O3EComplexType(3, "EvaporatorVaporTemperatureSensor",[O3EInt16(2, "Temperature", scale=10, signed=True), O3EByteVal(1, "Status")]),
