@@ -4,7 +4,7 @@ Der ioBroker-Adapter **e3oncan** bindet Viessmann-Geräte der E3-Serie (z. B. Vi
 
 * Adapter und vollständige Dokumentation: [github.com/MyHomeMyData/ioBroker.e3oncan](https://github.com/MyHomeMyData/ioBroker.e3oncan) ([deutsches README](https://github.com/MyHomeMyData/ioBroker.e3oncan/blob/main/README.de.md))
 * Installation: im Admin unter **Adapter** nach „e3oncan“ suchen (Stable- oder Beta-Repository).
-* Stand dieses Artikels: Version 1.5.0 (Dezember 2026)
+* Stand dieses Artikels: Version 1.5.1 (Dezember 2026)
 
 <!-- BILD: Übersicht, z. B. Instanz mit Schaltfläche "Datenpunkte" oder Datenpunkte-Seite -->
 <img width="600" height="50" alt="image" src="https://github.com/user-attachments/assets/523016a4-ab2e-46c4-b6cc-df78e71b79b3" />
@@ -31,7 +31,7 @@ Collect ist bekannt für Vitocal (HPMUMASTER, `0x693`, interner Bus) sowie Vitoc
 * **Gerätescan:** findet alle E3-Geräte am Bus und die Energiezähler **E380** und **E3100CB**; Gerätenamen für den Objektbaum frei wählbar.
 * **Datenpunktscan** (entspricht *depict* von open3e): ermittelt, welche Datenpunkte jedes Gerät hat, inkl. gerätespezifischer Varianten. Dauert einige Minuten.
 * **Lesen:** pro Datenpunkt einmalig beim Start und/oder zyklisch; jederzeit auf Abruf über `cmnd.udsReadByDid`, z. B. `[3350, 3351]`.
-* **Schreiben:** State-Wert ändern und **ohne „Bestätigt“** speichern – fertig. Der Adapter schreibt, liest nach ca. 2,5 s zurück und bestätigt den Wert. Auch einzelne Felder komplexer Datenpunkte (z. B. eine Schaltzeit im Zeitprogramm) lassen sich ändern. Erlaubt sind die Datenpunkte der Whitelist `info.udsDidsWritable` (erweiterbar); auf dem internen Bus wird bei Bedarf Service 0x77 genutzt.
+* **Schreiben:** State-Wert ändern und **ohne „Bestätigt“** speichern – fertig. Der Adapter schreibt, liest nach ca. 2,5 s zurück und bestätigt den Wert. Auch einzelne Felder komplexer Datenpunkte (z. B. eine Schaltzeit im Zeitprogramm) lassen sich ändern. Seit 1.5.1 sind auch die Geräuschreduzierung der Wärmepumpe (DID 2540, bitte immer komplett über `json` schreiben) und ihre Zeitprogramme (DIDs 1439–1445) dekodiert und schreibbar. Erlaubt sind die Datenpunkte der Whitelist `info.udsDidsWritable` (erweiterbar); auf dem internen Bus wird bei Bedarf Service 0x77 genutzt.
 * **Drei Formate pro Datenpunkt:** `json`, `raw` und `tree` (einzelne Werte als Zahl, direkt für Skripte und Visualisierung).
 * **Datenpunkte-Seite** (Schaltfläche **Datenpunkte** an der Instanz): alle Geräte und Zähler als Karten, Suche nach Name oder ID, Leseintervalle und Collect je Gerät einstellen.
 * **Anlagenprofil und Bus-Topologie** (seit 1.4.0): Nach dem Datenpunktscan zeigt die Schaltfläche **Topology** Wärmeerzeuger, Steuergeräte, Kältekreis/Kessel, Fühler, Warmwasser, Puffer, Heizkreise, Stromspeicher usw. Auch als JSON (`info.plantProfile`) und als HTML für vis/jarvis (`info.topologyHtml`).
