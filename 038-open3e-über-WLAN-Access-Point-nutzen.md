@@ -33,6 +33,14 @@ Access Point ein/aus -> AUS -> Rückfrage bestätigen.
 
 Das Gerät sollte sich automatisch wieder mit dem Internet verbinden. 
 
+**Vitodens 100-W**
+
+Für eine Vitodens 100-W (B1HF-19) wurde in [Diskussion #437](https://github.com/open3e/open3e/discussions/437) Folgendes berichtet. Es stammt von einer einzigen Anlage, bei anderen Geräten oder Firmwareständen kann es abweichen:
+- Der Access Point wird am Gerät über den Menüpunkt **b.1** eingeschaltet. Den Rechner mit dem WLAN VIESSMANN-xxxx verbinden, die Zugangsdaten stehen auf dem Aufkleber. Das Gerät hat die Adresse 192.168.0.1, der Rechner bekam 192.168.0.2.
+- Meldet open3e "Connection refused", obwohl das WLAN verbunden ist, den Access Point über b.1 erneut aktivieren. Danach war die Verbindung möglich.
+- Lesen und Schreiben funktionierten, z.B. mit `open3e -d 192.168.0.1 -v -r 256`.
+- Ohne Zugriff schaltete sich der Access Point nach etwa einer Stunde ab. Danach muss er am Gerät über b.1 wieder eingeschaltet und das WLAN neu verbunden werden.
+
 Viel Erfolg! 
   
 Noch ein Hinweis zu ifconfig und nmap: In der Ausgabe von ifconfig schaut man nach dem Eintrag 
