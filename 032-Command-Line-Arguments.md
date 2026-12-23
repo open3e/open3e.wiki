@@ -110,7 +110,7 @@ Die Ausgabe erfolgt gewöhnlich in dem Konsolenfenster. Wenn die MQTT Option ges
 ## Lesen aller Datenpunkte
 ### -a |--scanall
 
-Das Setzen dieser Option bewirkt, dass alle Datenpunkte ausgelesen und ausgegeben werden. Hierbei wird anhand der zugrundeliegenden Datenpunktlisten vorgegangen. Diese sind entweder in der Konfigurationsdatei (gewöhnlich devices.json) benannt oder bei Verwendung der -dev Option wird die entsprechende Open3EdatapointsXyz.py benutzt, wobei 'Xyz' der Angabe hinter dem -dev entspricht.  
+Das Setzen dieser Option bewirkt, dass alle Datenpunkte ausgelesen und ausgegeben werden. Hierbei wird anhand der zugrundeliegenden Datenpunktlisten vorgegangen. Diese sind in der Konfigurationsdatei (gewöhnlich devices.json) benannt, die `open3e_depictSystem` erstellt.  
 
 ## Raw Modus, Ausgabeformate, Verbose Information
 
@@ -198,14 +198,14 @@ Ein Viessmann One-Base (E3 Generation) System umfasst gewöhnlich mehrere ECUs. 
 
 Grundsätzlich ist es nicht notwendig, auch nur einen der folgenden Parameter anzugeben. In diesem Fall arbeitet Open3E mit dem kompletten Informationssatz aus Open3Edatapoints.py primär auf die Adresse der MCU (Main Control Unit - Führungsgerät) 0x680. In diesem Fall ist von einem `--scanall` abzusehen, weil im Zuge eins Solchen früher oder später versucht wird, einen Datenpunkt auszulesen, der bei der angesprochenen ECU nicht existiert. Gewöhnlich steigt Open3E dann mit der Fehlermeldung 'Conditions not correct - 22h' aus.
  
-### -dev | --device
-`-dev vcal` oder auch `-dev _68a` bewirkt, dass die Open3EdatapointsVcal.py oder die (von depictSystem erstellte) Open3Edatapoints_68a.py als Datenpunktliste ([Overlay](https://github.com/open3e/open3e/wiki/035-Open3Edatapoints-%E2%80%90-die-Zusammenh%C3%A4nge)) benutzt wird.
+### -dev | --device (entfernt in 0.10.0)
+Die Option `-dev` wurde mit Version 0.10.0 entfernt, ebenso die Gerätelisten Open3EdatapointsVcal.py, …Vdens.py, …Vair.py und …Vx3.py ([Issue #433](https://github.com/open3e/open3e/issues/433)). Stattdessen einmal `open3e_depictSystem` ausführen, open3e verwendet die erzeugte devices.json dann automatisch. Eine vorhandene devices.json funktioniert unverändert weiter. Wird open3e noch mit `-dev` aufgerufen, bricht es mit einem Hinweis ab.
 
 ### -tx | --ecuaddr
 `-tx 68c` bewirkt, dass die Default ECU Adresse statt der MCU Adresse 680h auf die Adresse 68Ch geändert wird. 
 
 ### -cnfg | --config
-`cnfg devices.json` bewirkt, dass die Informationen über die Struktur der Anlage der angegebenen Datei im json Format entnommen wird. `cnfg dev` ist Kurzform von `cnfg devices.json`, jede andere Datei muss explizit benannt werden und im entsprechenden json Format vorliegen. Bei Angabe der Option cnfg wird die Option -dev ignoriert. 
+`cnfg devices.json` bewirkt, dass die Informationen über die Struktur der Anlage der angegebenen Datei im json Format entnommen wird. `cnfg dev` ist Kurzform von `cnfg devices.json`, jede andere Datei muss explizit benannt werden und im entsprechenden json Format vorliegen. 
 
 ### Die Konfigurationsdatei
 Die Datei sieht bsw. so aus:

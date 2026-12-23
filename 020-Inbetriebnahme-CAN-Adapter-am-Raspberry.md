@@ -271,7 +271,7 @@ _**ACHTUNG!** Folgendes stammt noch aus der Zeit vor pip Installation! Starten v
 Sollte soweit alles funktioniert haben, ist das CAN-Interface verfügbar. Wenn open3e schon installiert wurde, kann aus dem Open3E Ordner der Client gestartet werden
 
 ```
-python3 Open3Eclient.py -c can0 -dev vcal -r 268 -v
+open3e -c can0 -r 268 -v
 ```
 
 ![grafik](https://github.com/TheSmartGerman/open3e/assets/9676982/3e869d36-caac-46ee-b431-caf4209a425d)
